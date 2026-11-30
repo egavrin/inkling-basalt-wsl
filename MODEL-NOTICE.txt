@@ -20,6 +20,14 @@ SHA-256. See MODEL-LICENSE.txt for the governing license.
 Pi-preview LoRA by Harness Hub — Apache License 2.0 model-card metadata
 https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-preview
 Pinned revision: 7788a5325f3223440e2812a02ecc7759f77f344a
-The default Pi pack merges this adapter into the verified quantized GSQ
+The explicit pi-preview pack merges this adapter into the verified quantized GSQ
 attention weights in FP32 and requantizes to Q8_0. It is an experimental
 community merge, not an official pristine BF16 adapted release.
+
+Step100 Pi LoRA by Harness Hub — Apache License 2.0 model-card metadata
+https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted
+Pinned revision: 14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2
+The default pi pack merges this adapter into verified quantized GSQ attention
+weights with 128-row FP32 delta blocks and Q8_0 requantization. This community
+quantized-base merge is not an official pristine BF16 adapted release. Preserve
+upstream model and adapter licenses when redistributing derived weights.

@@ -10,12 +10,17 @@ import time
 import urllib.request
 
 from relay import server
+from pi_profiles import PROFILES
 
 
 def main():
     command = json.loads(sys.argv[1])
     expected_context = int(command[command.index('--max-context') + 1])
     alias = command[command.index('--alias') + 1]
+    model_file = Path(command[2]).name
+    profile = next((key for key,value in PROFILES.items() if value['file']==model_file), None)
+    metadata = {'profile':profile, 'model_file':model_file,
+                'reasoning_effort':PROFILES[profile]['reasoning_effort'] if profile else 'none'}
     stop = threading.Event()
     process = subprocess.Popen(command)
     bridge = None
@@ -36,16 +41,18 @@ def main():
                 if not (health.get('loaded') is True and health.get('loading') is False
                         and health.get('model') == alias and health.get('max_context') == expected_context):
                     raise ValueError('Weights/context not ready')
-                bridge = server('/bridge/inference.sock', ('127.0.0.1', 8191))
-                Path('/bridge/health.json').write_text(json.dumps(health, indent=2) + '\n')
-                print('Ready: private inference.sock', flush=True)
                 break
             except (OSError, ValueError):
                 if time.monotonic() >= deadline:
                     raise TimeoutError('Model did not become ready within 900 seconds')
                 stop.wait(1)
-        if bridge is None:
+        else:
             raise RuntimeError('Model stopped before readiness')
+        # Socket publication is a one-shot operation; failures must clean up,
+        # not retry health and attempt to rebind an already-live socket.
+        bridge = server('/bridge/inference.sock', ('127.0.0.1', 8191), metadata)
+        Path('/bridge/health.json').write_text(json.dumps(health, indent=2) + '\n')
+        print('Ready: private inference.sock', flush=True)
         returncode = process.wait()
         if returncode and not stop.is_set():
             raise RuntimeError(f'Basalt exited with status {returncode}')

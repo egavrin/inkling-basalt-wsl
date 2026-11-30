@@ -84,7 +84,7 @@ Observed Basalt command:
 This check proves the public launcher can express the independently tested settings. Runtime long-context results belong to the coordinator's separate acceptance evidence.
 
 
-## Pi-preview default profile
+## Historical Pi-preview default profile
 
 The speed and context measurements above apply to stock GSQ. In a separate
 local Pi-preview comparison, the first LoRA generation needed a follow-up repair.
@@ -116,3 +116,38 @@ through a live Exa query nested in Code Mode. CPU checks covered Pi startup with
 and without search, missing-credential handling and workspace isolation. The
 explicit stock GSQ (270336 and 393216) and MX8 launch contracts matched their
 previous definitions.
+
+## Step100 default publication (2026-11-30)
+
+The `pi` default now pins Harness Hub step100 revision
+`14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2`. The reference manifest contains
+96 merged tensor hashes from the accepted local 128-row FP32/Q8_0 merge.
+Verification also requires all 641 remaining tensors, including 81 DFlash 2
+tensors, to remain unchanged from the verified reconstructed stock pack.
+`pi-preview` retains its original input, output and intermediate paths and
+full-matrix recipe; legacy verification stamps are disambiguated by filename.
+
+The managed service reports its active model identity over the inference socket
+at `/_inkling/service`. Pi requests high reasoning only for step100, with none
+for preview, stock and legacy endpoints. Native thinking remains off; payload
+replay handling is unchanged. Readiness retries only poll model health; bind or
+readiness publication errors exit through cleanup.
+
+On an RTX 5080 in WSL2, `python3 scripts/download.py` downloaded and verified
+the pinned adapter. `pi-pack.py build` rebuilt the step100 pack in an isolated
+state directory using the previously verified stock GSQ pack and Basalt tree
+`0026804d2191e2c55ff7cb4d9eddfa122f4ac511`. All tensor and section checks
+passed. The result was 13,451,914,797 bytes, with SHA-256
+`4d17bcad612e8318875f122d403bc5b3356733c8a9dd276c0ba84b338caa6f07`,
+identical to the accepted local step100 pack.
+
+`serve.py --check-sandbox` passed, and the default `serve.py` loaded the
+rebuilt pack with the public alias `inkling-2-mini` and context limit 270336.
+`bash scripts/smoke.sh 270336` passed. An offline Pi tool turn read a
+previously unseen marker from a workspace file and returned it. Both requests
+sent reasoning effort `high`, and the second carried the first response's
+`reasoning_content` verbatim alongside the tool result.
+
+Dry-run comparison between revisions found identical arguments for the prior
+preview, default GSQ, 393216-token GSQ, MX8 and an explicitly tuned GSQ case.
+These runtime checks exercised a short request and tool continuation.

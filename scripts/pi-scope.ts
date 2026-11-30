@@ -3,8 +3,9 @@ import { realpathSync, existsSync } from 'node:fs';
 // Defense in depth, in addition to mount and network namespaces. Code Mode's
 // nested calls pass through the same tool_call hooks.
 export default function(pi: any) {
+ const reasoningEffort = process.env.INKLING_HARNESS_REASONING_EFFORT === 'high' ? 'high' : 'none';
  const maxOutputTokens = Number(process.env.INKLING_HARNESS_MAX_OUTPUT_TOKENS || 32768);
- pi.on('before_provider_request', async (event: any) => ({...event.payload, temperature:0.7, max_tokens:maxOutputTokens, reasoning_effort:'none'}));
+ pi.on('before_provider_request', async (event: any) => ({...event.payload, temperature:0.7, max_tokens:maxOutputTokens, reasoning_effort:reasoningEffort}));
  pi.on('tool_call', async (event: any) => {
   if (['bash','powershell'].includes(event.toolName)) return {block:true,reason:'Shell tools are disabled in this workspace'};
   if (!['read','write','edit','grep','find','ls'].includes(event.toolName)) return;

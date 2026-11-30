@@ -75,7 +75,13 @@
       "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-preview/resolve/7788a5325f3223440e2812a02ecc7759f77f344a/adapter_model.safetensors",
       "bytes": 53507400,
       "sha256": "772f1b9a4585448106929b5c3a8540ef1a523d85c2a4694f37d8d5380bb3c903"
+    },
+    {
+      "local": "pi-step100/adapter_model.safetensors",
+      "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted/resolve/14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2/adapter_model.safetensors",
+      "bytes": 53507400,
+      "sha256": "fbe6a110c14435d6ccaede0f9d3e0ecb8040f5c16029a6d5e38bbd77858b0b12"
     }
   ],
-  "verified_date": "2026-11-27"
+  "verified_date": "2026-11-30"
 }

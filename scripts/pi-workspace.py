@@ -15,6 +15,7 @@ import time
 
 from relay import server
 from download import STATE
+from pi_profiles import PROFILES
 
 D = Path(__file__).resolve().parent
 B = STATE
@@ -60,8 +61,9 @@ def main():
         ap.error('Inference endpoint is not a Unix socket; start the selected service first')
 
     context = 270336
+    reasoning_effort = 'none'
     if not a.check:
-        def api(path):
+        def api(path, optional=False):
             connection = http.client.HTTPConnection('localhost', timeout=20)
             connection.sock = socket.socket(socket.AF_UNIX)
             connection.sock.settimeout(20)
@@ -69,9 +71,15 @@ def main():
                 connection.sock.connect(str(target))
                 connection.request('GET', path)
                 response = connection.getresponse()
+                if optional and response.status != 200:
+                    return {}
                 if response.status != 200:
                     raise RuntimeError('Service readiness request failed')
                 return json.load(response)
+            except (OSError, ValueError):
+                if optional:
+                    return {}
+                raise
             finally:
                 connection.close()
         health = api('/health')
@@ -80,6 +88,11 @@ def main():
             ap.error('Service health lacks a valid max_context')
         if a.model not in [model.get('id') for model in api('/v1/models').get('data', [])]:
             ap.error('Selected endpoint does not advertise --model')
+        active = api('/_inkling/service', optional=True)
+        if (isinstance(active, dict) and active.get('profile') == 'pi'
+                and active.get('model_file') == PROFILES['pi']['file']
+                and active.get('reasoning_effort') == 'high'):
+            reasoning_effort = 'high'
 
     os.umask(0o077)
     runs = B / 'pi-workspaces'
@@ -132,6 +145,7 @@ def main():
                 else:
                     raise RuntimeError('Search bridge did not become ready')
             env = {'HOME':'/state/home','PATH':'/opt/runtime:/usr/bin:/bin','LANG':'C.UTF-8','TERM':os.environ.get('TERM','xterm-256color'),'XDG_CONFIG_HOME':'/state/config','XDG_CACHE_HOME':'/state/cache','XDG_DATA_HOME':'/state/data','XDG_STATE_HOME':'/state/state','PI_CODING_AGENT_DIR':'/state/pi','PI_OFFLINE':'1','INKLING_HARNESS_MAX_OUTPUT_TOKENS':str(a.max_output_tokens)}
+            env['INKLING_HARNESS_REASONING_EFFORT'] = reasoning_effort
             base = [bwrap,'--die-with-parent','--new-session','--unshare-all','--clearenv']
             for source, dest in [('/usr','/usr'),('/bin','/bin'),('/lib','/lib'),('/lib64','/lib64'),(str(H / 'pi'),'/opt/pi'),(str(H / 'runtime'),'/opt/runtime'),(str(config),'/config')]:
                 if Path(source).exists():

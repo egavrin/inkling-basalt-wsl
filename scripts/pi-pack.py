@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CPU-only pinned preview pack; run build or verify under the existing Basalt venv."""
+"""CPU-only pinned step100 or preview pack; run build or verify under the existing Basalt venv."""
 import os
 os.environ['OPENBLAS_NUM_THREADS'] = '1'
 os.environ['OMP_NUM_THREADS'] = '1'
@@ -7,14 +7,16 @@ import sys, json, struct, hashlib, re
 import numpy as np
 
 from download import ROOT, STATE, digest
-WORK = STATE / 'pi-merge'
+from pi_profiles import PROFILES
+PROFILE = 'pi'
+WORK = STATE / PROFILES[PROFILE]['work']
 SRC = STATE / 'basalt'
 sys.path[:0] = [str(SRC/'tools'), str(SRC/'tools/convert')]
 from model_file import ModelFile, ModelWriter
 from model_sections import q8_0, q8_0_values, _bf16_to_f32
 from pack import verify as verify_stock
 BASE = STATE/'models/Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2.basalt'
-OUT = STATE/'models/Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2-Pi-7788a53.basalt'
+OUT = STATE/'models'/PROFILES[PROFILE]['file']
 EXPECTED = json.loads((ROOT/'manifests/pi-equivalence.json').read_text())
 ADAPTER_SHA = EXPECTED['adapter_sha256']
 ACTIVE_WRITER = None
@@ -51,7 +53,8 @@ def array(path,header,offset,key):
         x=np.frombuffer(raw,dtype='<f4' if t['dtype']=='F32' else '<f2').astype(np.float32)
     return x.reshape(t['shape'])
 
-def verify(candidate=OUT):
+def verify(candidate=None):
+    candidate = OUT if candidate is None else candidate
     base,out=ModelFile(str(BASE)),ModelFile(str(candidate))
     verify_stock(BASE, 'gsq')
     report = {}
@@ -86,16 +89,18 @@ def build():
     global ACTIVE_WRITER
     if OUT.exists():
         return verify()
-    adapter=STATE/'inputs/pi/adapter_model.safetensors'
+    adapter=STATE/'inputs'/PROFILES[PROFILE]['input']/'adapter_model.safetensors'
     assert sha(chunks(adapter))==ADAPTER_SHA
     verify_stock(BASE, 'gsq')
-    cfg=json.loads((ROOT/'manifests/pi-adapter-config.json').read_text())
+    cfg=json.loads((ROOT/'manifests'/(PROFILES[PROFILE]['manifest']+'-adapter-config.json')).read_text())
+    assert cfg['peft_type']=='LORA' and cfg['bias']=='none'
+    assert cfg['base_model_name_or_path']=='thinkingmachines/Inkling-2-Mini'
     assert cfg['r']==32 and cfg['lora_alpha']==64
     assert not any(cfg[k] for k in ('fan_in_fan_out','use_rslora','use_dora','use_qalora','rank_pattern','alpha_pattern','modules_to_save','lora_bias'))
     ah,ao=st_header(adapter)
     base=ModelFile(str(BASE)); meta=json.loads(base.read('meta')); gg=base.section('gguf')[0]
     mapping={'q':('wq_du','q'),'k':('wk_dv','k'),'v':('wv_dv','v'),'o':('wo_ud','output')}
-    report={'adapter_sha256':ADAPTER_SHA,'base_sha256':digest(BASE),'output':str(OUT),'approach':'Exact baseline Q8_0 dequantized to FP32 + (alpha/r=2)*(FP32 B @ FP32 A), then pinned converter Q8_0; no intermediate BF16 rounding. Original BF16 source rejected because pristine quantization differs from baseline.','targets':[]}
+    report={'profile':PROFILE,'block_rows':128 if PROFILE=='pi' else 'full matrix','adapter_sha256':ADAPTER_SHA,'base_sha256':digest(BASE),'output':str(OUT),'approach':'Exact baseline Q8_0 dequantized to FP32 + (alpha/r=2)*(FP32 B @ FP32 A), then pinned converter Q8_0; no intermediate BF16 rounding. Original BF16 source rejected because pristine quantization differs from baseline.','targets':[]}
     replacements=[]; consumed=set()
     for key in sorted(ah):
         if key=='__metadata__' or '.lora_A.' not in key: continue
@@ -111,12 +116,23 @@ def build():
         original=b''.join(chunks(BASE,gg+t['offset'],t['bytes']))
         x=q8_0_values(np.frombuffer(original,dtype=np.uint8)).reshape(st['shape'])
         assert q8_0(x)==original, f'Zero-delta Q8 roundtrip failed: {name}'
-        delta=(b@a)*np.float32(2); merged=x+delta
-        assert np.isfinite(merged).all() and np.count_nonzero(delta)>0
-        result=q8_0(merged); assert len(result)==t['bytes'] and result!=original
+        # BLAS row blocking is part of the accepted step100 numerical recipe.
+        # Preview retains its original full-matrix calculation for reproducibility.
+        block_rows = 128 if PROFILE == 'pi' else x.shape[0]
+        results=[]; delta_squared=0.; delta_max=0.; nonzero=0
+        for start in range(0,x.shape[0],block_rows):
+            delta=(b[start:start+block_rows]@a)*np.float32(2)
+            merged=x[start:start+block_rows]+delta
+            assert np.isfinite(merged).all()
+            results.append(q8_0(merged))
+            delta_squared+=float(np.sum(delta.astype(np.float64)**2))
+            delta_max=max(delta_max,float(np.max(np.abs(delta))))
+            nonzero+=int(np.count_nonzero(delta))
+        result=b''.join(results)
+        assert nonzero and len(result)==t['bytes'] and result!=original
         dest=WORK/(name+'.q8'); dest.write_bytes(result)
         replacements.append((t['offset'],t['bytes'],dest))
-        report['targets'].append({'tensor':name,'source_geometry_reference':source,'a':key,'b':bkey,'shape':st['shape'],'adapter_dtype':ah[key]['dtype'],'zero_delta_q8_roundtrip':True,'base_sha256':sha([original]),'merged_sha256':sha([result]),'delta_rms':float(np.sqrt(np.mean(delta**2))),'delta_max':float(np.max(np.abs(delta)))})
+        report['targets'].append({'tensor':name,'source_geometry_reference':source,'a':key,'b':bkey,'shape':st['shape'],'adapter_dtype':ah[key]['dtype'],'zero_delta_q8_roundtrip':True,'base_sha256':sha([original]),'merged_sha256':sha([result]),'delta_rms':(delta_squared/x.size)**.5,'delta_max':delta_max})
         print('merged',name,flush=True)
     assert consumed==set(ah)-{'__metadata__'}, set(ah)-consumed
     assert len(replacements)==96,len(replacements)
@@ -144,13 +160,25 @@ def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action', choices=['build', 'verify'])
+    ap.add_argument('--profile', choices=PROFILES, default='pi')
     a = ap.parse_args()
+    global PROFILE, WORK, OUT, EXPECTED, ADAPTER_SHA
+    PROFILE = a.profile
+    selected = PROFILES[PROFILE]
+    WORK = STATE / selected['work']
+    OUT = STATE / 'models' / selected['file']
+    EXPECTED = json.loads((ROOT / 'manifests' / (selected['manifest']+'-equivalence.json')).read_text())
+    ADAPTER_SHA = EXPECTED['adapter_sha256']
     WORK.mkdir(parents=True, exist_ok=True)
     result = build() if a.action == 'build' else verify()
     stamp = STATE / 'pack-verification.json'
     reports = json.loads(stamp.read_text()) if stamp.exists() else []
-    reports = [r for r in reports if r.get('profile') != 'pi']
-    reports.append({'pass':True, 'profile':'pi', 'file':OUT.name,
+    # Preserve old preview stamps even when they used profile=pi.
+    for record in reports:
+        if record.get('profile') == 'pi' and record.get('file') == PROFILES['pi-preview']['file']:
+            record['profile'] = 'pi-preview'
+    reports = [r for r in reports if r.get('profile') != PROFILE]
+    reports.append({'pass':True, 'profile':PROFILE, 'file':OUT.name,
                     'sha256':result['output_sha256'], 'bytes':result['output_bytes']})
     stamp.write_text(json.dumps(reports, indent=2)+'\n')
 

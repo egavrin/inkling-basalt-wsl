@@ -9,19 +9,20 @@ import signal
 import subprocess
 
 from download import ROOT, STATE, digest
+from pi_profiles import PROFILES, stamp_matches
 
-NAMES = {'pi': 'Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2-Pi-7788a53.basalt',
+NAMES = {**{key:value['file'] for key,value in PROFILES.items()},
          'gsq': 'Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2.basalt',
          'mx8': 'Inkling-2-Mini-DFlash2-MX8.basalt'}
-REFERENCE = {'pi': '8e5cd88cc5c7ae75e08f9a690e48fe86f6bdf30d91af265d2feebf06c14385cb',
+REFERENCE = {**{key:value['reference_sha256'] for key,value in PROFILES.items()},
              'gsq': '1fc2e87ab9fa12446319c1429d9edcda38c541ed0db064ec437b60247e6c680e',
              'mx8': '5c1f52101cd598c1578832f6c17c20a9c72a0a50ede0839b31d971369301907a'}
 
 
 def command(profile, context=None, expert_cache=None, vram_reserve_mib=None, pool_workers=None):
     context = context if context is not None else 270336
-    selected = profile in ('gsq', 'pi') and context == 270336
-    tuned = profile in ('gsq', 'pi') and context == 393216
+    selected = profile in ('gsq', 'pi', 'pi-preview') and context == 270336
+    tuned = profile in ('gsq', 'pi', 'pi-preview') and context == 393216
     if expert_cache is None and tuned:
         expert_cache = 450
     if vram_reserve_mib is None:
@@ -97,7 +98,7 @@ def main():
         verification = STATE / 'pack-verification.json'
         if verification.exists():
             matches = [r for r in json.loads(verification.read_text())
-                       if r.get('pass') is True and r.get('profile') == a.profile and r.get('file') == NAMES[a.profile]]
+                       if stamp_matches(r, a.profile, NAMES[a.profile])]
             if matches:
                 expected = matches[0]['sha256']
         if digest(STATE / 'models' / NAMES[a.profile]) != expected:

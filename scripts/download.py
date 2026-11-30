@@ -23,12 +23,18 @@ def digest(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('profile', nargs='?', choices=['pi', 'gsq', 'mx8', 'both'], default='both')
+    ap.add_argument('profile', nargs='?', choices=['pi', 'pi-preview', 'gsq', 'mx8', 'both'], default='pi')
+    ap.add_argument('--dry-run', action='store_true', help='Print selected pinned inputs without downloading')
     a = ap.parse_args()
     for item in json.loads((ROOT / 'manifests/inputs.json').read_text())['files']:
-        if item['local'].startswith('pi/') and a.profile != 'pi':
+        if item['local'].startswith('pi/') and a.profile != 'pi-preview':
             continue
         if a.profile == 'mx8' and item['local'].startswith('gsq/'):
+            continue
+        if item['local'].startswith('pi-step100/') and a.profile != 'pi':
+            continue
+        if a.dry_run:
+            print(json.dumps(item))
             continue
         out = STATE / 'inputs' / item['local']
         out.parent.mkdir(parents=True, exist_ok=True)
