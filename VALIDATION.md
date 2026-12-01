@@ -4,7 +4,7 @@
 
 This publication tested stock GSQ at 270336 total tokens, automatic experts, a 768 MiB VRAM reserve and 8 CPU workers. The explicit 393216 configuration uses 450 experts, 768 MiB and 10 workers. MX8 and other-context defaults use automatic experts, 512 MiB and 10 workers. `--pool-workers` can override the count. The API model alias is `inkling-2-mini` and the Pi example sets `contextWindow` to 270336.
 
-The [sanitized benchmark aggregate](benchmarks/gsq-270336.json) records independently collected local results using Basalt tree `0026804d2191e2c55ff7cb4d9eddfa122f4ac511`, matching this recipe's pinned tree, and the reference GSQ pack. No source, dependency or weights pin changed. The benchmark used a local harness and a different local API alias. Publication checks validate the public launcher on the CPU.
+The [sanitized benchmark aggregate](benchmarks/gsq-270336.json) records independently collected local results using Basalt tree `0026804d2191e2c55ff7cb4d9eddfa122f4ac511`, matching this recipe's historical runtime and retained converter tree, and the reference GSQ pack. No source, dependency or weights pin changed. The benchmark used a local harness and a different local API alias. Publication checks validate the public launcher on the CPU.
 
 The matched input was 265477 cached plus 1973 fresh tokens, giving 267450 total, or 98.93% of 270336. Each selected repeat measured six warm Pi turns after an excluded warmup. Median decode was 228.15 and 229.25 tokens/s. Median full turn time was 5.15597 and 5.11517 s. Minimum sampled Windows available system RAM was 8466 and 8740 MiB. The matched 384K controls measured 67.30 and 67.80 tokens/s, 15.00869 and 14.61557 s, and 4680 and 3994 MiB. These are sampled host RAM minima during request intervals. Continuous minima may be lower between samples. Historical results below and in the README are separate runs.
 
@@ -151,3 +151,44 @@ sent reasoning effort `high`, and the second carried the first response's
 Dry-run comparison between revisions found identical arguments for the prior
 preview, default GSQ, 393216-token GSQ, MX8 and an explicitly tuned GSQ case.
 These runtime checks exercised a short request and tool continuation.
+
+## Step100 runtime comparison (2026-12-01)
+
+The selected runtime is official Basalt `e967a2a5ce36364e30b1c5c2582bab69c15c0840`
+plus the four-file GSQ patch in `patches/`; the retained converter remains tree
+`0026804d2191e2c55ff7cb4d9eddfa122f4ac511`. Historical measurements above remain
+attributed to their original runtime. No pack, adapter or converter change is part
+of this promotion.
+
+A local RTX 5080 comparison used AB and BA order, with six exact-input-matched
+warm native Pi turns per arm across both orders, 262144 cached tokens, step100 with wire reasoning
+high, FP8 KV, 270336 context, spec 8, suffix 0, one slot, eight workers and 768 MiB
+VRAM reserve. A was `719337ef6d4f80ae4a6e3ab8a34cd823e478e562` with the same GSQ
+patch. B was the selected e967a2a5 runtime. Every oracle and tool/reasoning replay
+passed. The benchmark used the local launcher and private request fixtures.
+
+| Metric | A: 719337ef | B: e967a2a5 |
+| --- | ---: | ---: |
+| Median full warm Pi turn (s) | 9.84465 | 8.89618 |
+| Median decode (tokens/s) | 219.9 | 228.3 |
+| Cold TTFT (s) | 82.052 | 74.791 |
+| Median output tokens | 1938 | 1804 |
+| Peak sampled GPU memory (MiB) | 15697 | 15698 |
+| Minimum sampled Windows available RAM (MiB) | 7233 | 5613 |
+
+Host state differed between arms; the RAM minima are not a controlled memory
+regression estimate. Output lengths also differed, so full-turn time is not a
+pure decode-speed comparison. The accepted local B binary SHA256 was
+`49e44843a0aa6615208d0bdc068dc6733b8f7cefa236fb9bbd0d63f5b353d908`; the step100
+pack SHA256 remained `4d17bcad612e8318875f122d403bc5b3356733c8a9dd276c0ba84b338caa6f07`.
+The patch SHA256 is `8bfedba8b6641ab300b5b4ec6cb247430bfaab74868fdad99d436c4c37505602`.
+
+Publication acceptance verified both source trees from an empty state, then ran
+`scripts/build.sh` in a prepared upgrade state on WSL2. The build and native GSQ
+CPU parity test passed. The converter tree and the verified step100 pack were
+reused. The resulting binary launched through the public `scripts/serve.py`
+default with a 270336-token window and one slot. The Unix-socket API smoke passed,
+and sandboxed Pi sent `reasoning_effort: high` and replayed the model's exact
+`reasoning_content` after a real file read. Dry-run comparisons also confirmed
+the same backend arguments for the default, preview, GSQ 384K, MX8 and a tuned
+profile, with the runtime mount updated in each case.

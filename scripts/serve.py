@@ -14,6 +14,9 @@ from pi_profiles import PROFILES, stamp_matches
 NAMES = {**{key:value['file'] for key,value in PROFILES.items()},
          'gsq': 'Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2.basalt',
          'mx8': 'Inkling-2-Mini-DFlash2-MX8.basalt'}
+RUNTIME = json.loads((ROOT / 'manifests/runtime.json').read_text())
+RUNTIME_SOURCE = STATE / RUNTIME['source_directory']
+
 REFERENCE = {**{key:value['reference_sha256'] for key,value in PROFILES.items()},
              'gsq': '1fc2e87ab9fa12446319c1429d9edcda38c541ed0db064ec437b60247e6c680e',
              'mx8': '5c1f52101cd598c1578832f6c17c20a9c72a0a50ede0839b31d971369301907a'}
@@ -80,7 +83,7 @@ def main():
             "assert socket.if_nameindex()==[(1,'lo')]; assert socket.socket().connect_ex(('1.1.1.1',443))!=0; "
             "assert os.path.exists('/dev/dxg'); print('Private network, hidden homes, GPU device visible: PASS')"], check=True)
         return
-    mounts += ['--ro-bind', str(STATE / 'basalt'), '/basalt', '--ro-bind', str(STATE / 'venv'), '/venv',
+    mounts += ['--ro-bind', str(RUNTIME_SOURCE), '/basalt', '--ro-bind', str(STATE / 'venv'), '/venv',
                '--ro-bind', str(ROOT / 'scripts'), '/scripts', '--ro-bind',
                str(STATE / 'models' / NAMES[a.profile]), '/model/' + NAMES[a.profile],
                '--bind', str(STATE / 'run'), '/bridge', '--chdir', '/basalt']
@@ -91,8 +94,10 @@ def main():
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / 'gpu.lock').open('w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        binary_record = (STATE / 'binary.sha256').read_text().split()[0]
-        if digest(STATE / 'basalt/bin/basalt') != binary_record:
+        build = json.loads((STATE / 'runtime-build.json').read_text())
+        if any(build.get(key) != value for key, value in RUNTIME.items()):
+            raise SystemExit('Runtime pin changed; run scripts/build.sh before serving')
+        if digest(RUNTIME_SOURCE / 'bin/basalt') != build['binary_sha256']:
             raise SystemExit('Binary changed since build; rebuild before serving')
         expected = REFERENCE[a.profile]
         verification = STATE / 'pack-verification.json'

@@ -38,7 +38,9 @@ Keep these two environment variables set in each terminal. Without `INKLING_STAT
 
 `bash scripts/prepare-packs.sh gsq|mx8|both` selects the original stock outputs. The default `pi` builds stock GSQ and applies the pinned Pi adapter. MX8-only skips the 11.4 GB GSQ input and intermediate. GSQ still needs the official MX8 input for shared sections. `pack.py verify gsq|mx8|both` similarly scopes verification. Input downloads can be run separately with `python3 scripts/download.py pi|pi-preview|gsq|mx8|both`.
 
-`build.sh` creates a clean Basalt checkout, applies the four pinned cherry-picks, checks the exact Git tree, and builds with two jobs (`BUILD_JOBS` overrides this). It installs pinned Python conversion/runtime dependencies in a private venv and writes `binary.sha256`. It never expects different machines to produce byte-identical native binaries.
+`build.sh` preserves the legacy converter at `$INKLING_STATE/basalt` (tree `0026804d2191e2c55ff7cb4d9eddfa122f4ac511`), creating it with the original four cherry-picks only on a clean install. The serving runtime is built separately at `$INKLING_STATE/runtime/e967a2a5-gsq`, from official Basalt `e967a2a5ce36364e30b1c5c2582bab69c15c0840` plus the [exact GSQ patch](patches/README.md). Both the patch checksum and resulting Git tree are checked against [runtime pins](manifests/runtime.json). The build uses CUDA 13.0, GCC 13, SM120 and two jobs (`BUILD_JOBS` overrides this), runs the native mixed-expert CPU parity check, and records the actual binary SHA256 and source pins in `runtime-build.json`. Python conversion/runtime dependencies stay in the private venv. Native binary hashes can differ across build environments.
+
+For an in-place upgrade, stop your foreground server, update this checkout, retain the same `INKLING_STATE` and `CUDA_HOME`, and run `bash scripts/build.sh`, then `python3 scripts/serve.py`. Existing verified packs, verification stamps and converter files are reused; no model download or reconversion is needed. The old `$INKLING_STATE/build`, converter checkout and `binary.sha256` are retained. New runtime builds use `$INKLING_STATE/build-e967a2a5-gsq`. A changed runtime source/tree or binary fails verification rather than being silently reused. New source checkouts are verified in a unique `.partial.*` directory before promotion; an interrupted checkout can be inspected separately while a retry creates fresh staging.
 
 `prepare-packs.sh` downloads pinned upstream files with resumable curl transfers and SHA256 checks. It converts the GSQ target using the pinned Basalt converter, recreates all 81 DFlash tensors using Basalt's upstream `Dflash2` implementation, and attaches those exact tensors to both targets. DSpark tensors/settings are removed. Existing completed packs are verified rather than overwritten. A checksum failure requires explicit inspection/removal of the reported corrupt file before retrying.
 
@@ -149,7 +151,7 @@ For the larger GSQ configuration, run `python3 scripts/serve.py --profile gsq --
 
 ## Stock GSQ RTX 5080 measurements
 
-These measurements predate the Pi-preview LoRA merge and apply only to the **stock GSQ pack**, not the adapted default.
+These measurements predate the Pi-preview LoRA merge and apply only to the **stock GSQ pack** on legacy tree `0026804d2191e2c55ff7cb4d9eddfa122f4ac511`, not the adapted default or the new e967a2a5 runtime. The step100 runtime comparison is recorded in [VALIDATION.md](VALIDATION.md#step100-runtime-comparison-2026-12-01).
 
 The reference machine used a 16 GiB RTX 5080, 32 GiB of system RAM and Ubuntu under WSL2. The selected GSQ profile was measured on 2026-11-27 with **265477 cached + 1973 fresh = 267450 input tokens**, occupying **98.93% of the 270336-token window** before generation. Each repeat reports medians of **six measured warm Pi turns**, following a cold request and an excluded warmup. Decode throughput and full Pi turn time are separate measurements.
 
@@ -242,9 +244,12 @@ The sandbox exposes only read-only system libraries, CUDA, Basalt source/binary,
 
 | Component | Pin |
 | --- | --- |
-| Basalt merge base | `0f578db2e5f5601980f00dde09e0ba9e13c43718` |
-| Cherry-picks (#750, #799) | `2ca45f57312922936e4f6f22e341636e8cfac407`, `19e0410ff6e40555546fdfa52c601ddb11870ba7`, `7a66425cff98d64324c14eebc4744a5a75487145`, `acaa96a6cb6a35b79f7e264bf2a480496814d2b9` |
-| Final Basalt tree | `0026804d2191e2c55ff7cb4d9eddfa122f4ac511` |
+| Legacy converter merge base | `0f578db2e5f5601980f00dde09e0ba9e13c43718` |
+| Legacy converter cherry-picks (#750, #799) | `2ca45f57312922936e4f6f22e341636e8cfac407`, `19e0410ff6e40555546fdfa52c601ddb11870ba7`, `7a66425cff98d64324c14eebc4744a5a75487145`, `acaa96a6cb6a35b79f7e264bf2a480496814d2b9` |
+| Legacy converter tree | `0026804d2191e2c55ff7cb4d9eddfa122f4ac511` |
+| Serving runtime upstream | `e967a2a5ce36364e30b1c5c2582bab69c15c0840` |
+| Patched serving tree | `0774b9aaae3f152e755ebd2064d057fe2d03c0e4` |
+| GSQ runtime patch SHA256 | `8bfedba8b6641ab300b5b4ec6cb247430bfaab74868fdad99d436c4c37505602` |
 | GSQ input revision | `3e3884f326a07e2df6d01122508c507cdf6f6dd1` |
 | Official MX8 input revision | `c2afac3adb772e14d77b2ea2ac7068ad4460e932` |
 | IncoAI DFlash 2 revision | `4f9088ea66c21f2b99ed657d1941c306b03e84d2` |
@@ -260,7 +265,7 @@ Reference exact packaged hashes:
 | GSQ IQ3_S + DFlash 2 | 13451914797 | `1fc2e87ab9fa12446319c1429d9edcda38c541ed0db064ec437b60247e6c680e` |
 | MX8 + DFlash 2 | 19591671136 | `5c1f52101cd598c1578832f6c17c20a9c72a0a50ede0839b31d971369301907a` |
 
-Reconstruction writes new packaging metadata and offsets. `pack.py` verifies all recorded tensor bytes, types, shapes, geometry, tokenizer settings and other sections and saves the generated file hashes in `pack-verification.json`. The reference native binary SHA256 was `c9240671880aed9f5c8074278285169e578b7c83a7fb93ca6a46f3f4158486cc`. Local binary hashes depend on the toolchain and build environment.
+Reconstruction writes new packaging metadata and offsets. `pack.py` verifies all recorded tensor bytes, types, shapes, geometry, tokenizer settings and other sections and saves the generated file hashes in `pack-verification.json`. The historical legacy-tree reference native binary SHA256 was `c9240671880aed9f5c8074278285169e578b7c83a7fb93ca6a46f3f4158486cc`. Local binary hashes depend on the toolchain and build environment.
 
 ## Attribution and licenses
 
