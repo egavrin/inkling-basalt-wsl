@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-06",
+  "scope": "Local RTX 5080 Pi comparison; sanitized aggregates only; not public-installer GPU acceptance",
+  "runtime_revision": "828b2434d6fc6b35d5dc87f8ed72f6718f7c34b6",
+  "conversation_cache_disk_mib": 0,
+  "cold": {
+    "baseline-none": {
+      "attempted": 6,
+      "passed": 6,
+      "median_pass_wall_s": 98.32082806650033
+    },
+    "fresh-none": {
+      "attempted": 6,
+      "passed": 6,
+      "median_pass_wall_s": 91.4458241525017
+    }
+  },
+  "paired_median_candidate_minus_baseline_s": -7.969756147500448,
+  "disk_cache_aborts": [
+    {
+      "arm": "baseline-cache-41-host-abort",
+      "minimum_windows_available_mib": 977,
+      "snapshot_files_after_stop": 0
+    },
+    {
+      "arm": "fresh-cache-41",
+      "minimum_windows_available_mib": 370,
+      "snapshot_files_after_stop": 0
+    }
+  ]
+}

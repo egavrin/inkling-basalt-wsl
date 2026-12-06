@@ -34,7 +34,7 @@ def command(profile, context=None, expert_cache=None, vram_reserve_mib=None, poo
         pool_workers = 8 if selected else 10
     args = ['/basalt/bin/basalt', 'serve', '/model/' + NAMES[profile],
             '--alias', 'inkling-2-mini', '--host', '127.0.0.1', '--port', '8191',
-            '--parallel', '1', '--max-context', str(context), '--kv', 'fp8', '--spec', '8',
+            '--max-running', '1', '--conversation-cache-disk-mib', '0', '--max-context', str(context), '--kv', 'fp8', '--spec', '8',
             '--suffix-draft', '0', '--vision', 'off', '--pool-workers', str(pool_workers),
             '--vram-reserve-mib', str(vram_reserve_mib), '--ram-reserve-mib', '4096', '--fit-max-tokens', '--request-lines']
     if expert_cache is not None:
@@ -52,6 +52,44 @@ def sandbox(cuda):
              '--setenv', 'LD_LIBRARY_PATH', '/cuda/lib64:/cuda/lib:/usr/lib/wsl/lib',
              '--setenv', 'PYTHONUNBUFFERED', '1']
     return args
+
+
+def supervise(launch, run):
+    process = subprocess.Popen(launch)
+
+    stopping = False
+
+    def stop(*args):
+        nonlocal stopping
+        stopping = True
+        # Keep bwrap alive: killing its supervisor bypasses child handlers.
+        (run / 'stop-request').touch()
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    try:
+        while process.poll() is None and not stopping:
+            try:
+                process.wait(timeout=0.2)
+            except subprocess.TimeoutExpired:
+                pass
+        if stopping:
+            try:
+                process.wait(timeout=40)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+                return 124
+        return process.returncode
+    finally:
+        if process.poll() is None:
+            stop()
+            try:
+                process.wait(timeout=40)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+        (run / 'stop-request').unlink(missing_ok=True)
 
 
 def main():
@@ -111,27 +149,14 @@ def main():
         run = STATE / 'run'
         run.mkdir(mode=0o700, exist_ok=True)
         run.chmod(0o700)
+        (run / 'stop-request').unlink(missing_ok=True)
         (run / 'inference.sock').unlink(missing_ok=True)
         (run / 'health.json').unlink(missing_ok=True)
         (run / 'command.json').write_text(json.dumps(cmd, indent=2) + '\n')
         print(f'Private API: curl --unix-socket {run}/inference.sock http://localhost/health', flush=True)
-        process = subprocess.Popen(launch)
-
-        def stop(*args):
-            if process.poll() is None:
-                process.terminate()
-
-        signal.signal(signal.SIGTERM, stop)
-        signal.signal(signal.SIGINT, stop)
         try:
-            raise SystemExit(process.wait())
+            raise SystemExit(supervise(launch, run))
         finally:
-            stop()
-            try:
-                process.wait(timeout=40)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
             (run / 'inference.sock').unlink(missing_ok=True)
             (run / 'health.json').unlink(missing_ok=True)
 

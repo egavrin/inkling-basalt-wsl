@@ -1,7 +1,6 @@
 {
-  "upstream_revision": "e967a2a5ce36364e30b1c5c2582bab69c15c0840",
-  "patched_tree": "0774b9aaae3f152e755ebd2064d057fe2d03c0e4",
-  "patch_sha256": "8bfedba8b6641ab300b5b4ec6cb247430bfaab74868fdad99d436c4c37505602",
-  "source_directory": "runtime/e967a2a5-gsq",
-  "converter_tree": "0026804d2191e2c55ff7cb4d9eddfa122f4ac511"
+  "upstream_revision": "828b2434d6fc6b35d5dc87f8ed72f6718f7c34b6",
+  "source_directory": "runtime/828b2434",
+  "converter_tree": "0026804d2191e2c55ff7cb4d9eddfa122f4ac511",
+  "source_tree": "c0843cc00f42dd7fcde011c6f35d66f1ad6edd11"
 }

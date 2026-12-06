@@ -15,22 +15,21 @@ fi
 mapfile -t pins < <(python3 - "$REPO/manifests/runtime.json" <<'PY'
 import json, sys
 p = json.load(open(sys.argv[1]))
-for key in ('upstream_revision', 'patched_tree', 'patch_sha256', 'source_directory'):
+for key in ('upstream_revision', 'source_tree', 'source_directory'):
     print(p[key])
 PY
 )
 revision=${pins[0]}
-patched_tree=${pins[1]}
-patch_sha=${pins[2]}
-runtime="$STATE/${pins[3]}"
-patch="$REPO/patches/gsq-inkling2.patch"
-printf '%s  %s\n' "$patch_sha" "$patch" | sha256sum --check --status
+source_tree=${pins[1]}
+
+runtime="$STATE/${pins[2]}"
 verify_runtime() {
     local checkout=$1
     if [[ $(git -C "$checkout" rev-parse HEAD) != "$revision" ]] ||
-       [[ $(git -C "$checkout" write-tree) != "$patched_tree" ]] ||
+       [[ $(git -C "$checkout" rev-parse 'HEAD^{tree}') != "$source_tree" ]] ||
+       [[ $(git -C "$checkout" write-tree) != "$source_tree" ]] ||
        ! git -C "$checkout" diff --quiet; then
-        printf 'Runtime source verification failed: %s\nExpected upstream %s and patched tree %s. Preserve and inspect this directory; move it aside explicitly before retrying a fresh build.\n' "$checkout" "$revision" "$patched_tree" >&2
+        printf 'Runtime source verification failed: %s\nExpected upstream %s and native source tree %s. Preserve and inspect this directory; move it aside explicitly before retrying a fresh build.\n' "$checkout" "$revision" "$source_tree" >&2
         return 1
     fi
 }
@@ -43,7 +42,6 @@ if [[ ! -e $runtime ]]; then
     git clone --no-checkout https://github.com/jesdga95/basalt.git "$staging"
     git -C "$staging" fetch origin "$revision"
     git -C "$staging" checkout --detach "$revision"
-    git -C "$staging" apply --index "$patch"
     verify_runtime "$staging"
     # -T prevents nesting into a concurrently created destination.
     mv -T -- "$staging" "$runtime"
@@ -52,13 +50,13 @@ verify_runtime "$runtime"
 "$CUDA_HOME/bin/nvcc" --version | grep -q 'release 13.0'
 [[ $(g++-13 -dumpversion) == 13 ]]
 export PATH="$CUDA_HOME/bin:$PATH"
-cmake -S "$runtime" -B "$STATE/build-e967a2a5-gsq" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+cmake -S "$runtime" -B "$STATE/build-828b2434" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DBASALT_MODELS=inkling2 -DCMAKE_C_COMPILER=gcc-13 -DCMAKE_CXX_COMPILER=g++-13 \
     -DCMAKE_CUDA_COMPILER="$CUDA_HOME/bin/nvcc" -DCUDAToolkit_ROOT="$CUDA_HOME" \
     -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-13 -DCMAKE_CUDA_ARCHITECTURES=120 \
     -DBUILD_TESTING=ON -DPython3_EXECUTABLE=/usr/bin/python3
-cmake --build "$STATE/build-e967a2a5-gsq" --target basalt inkling2_native_expert_cpu_parity -j "${BUILD_JOBS:-2}"
-ctest --test-dir "$STATE/build-e967a2a5-gsq" -R '^inkling2_native_expert_cpu_parity$' --output-on-failure
+cmake --build "$STATE/build-828b2434" --target basalt inkling2_native_expert_cpu_parity -j "${BUILD_JOBS:-2}"
+ctest --test-dir "$STATE/build-828b2434" -R '^inkling2_native_expert_cpu_parity$' --output-on-failure
 python3 - "$REPO" "$STATE" "$runtime" <<'PY'
 import hashlib, json, pathlib, sys
 repo, state, runtime = map(pathlib.Path, sys.argv[1:])

@@ -154,7 +154,7 @@ These runtime checks exercised a short request and tool continuation.
 
 ## Step100 runtime comparison (2026-12-01)
 
-The selected runtime is official Basalt `e967a2a5ce36364e30b1c5c2582bab69c15c0840`
+The runtime selected on 2026-12-01 was official Basalt `e967a2a5ce36364e30b1c5c2582bab69c15c0840`
 plus the four-file GSQ patch in `patches/`; the retained converter remains tree
 `0026804d2191e2c55ff7cb4d9eddfa122f4ac511`. Historical measurements above remain
 attributed to their original runtime. No pack, adapter or converter change is part
@@ -206,3 +206,58 @@ The publication checks use a separate reconstruction of the tensors and sections
 The default `bash scripts/prepare-packs.sh` ran in a fresh WSL state with the pinned converter and previously cached inputs. It fetched one uncached native Caveling BF16 range from Hugging Face, verified all 168 input ranges, and assembled the stock GSQ and composed packs from scratch. The verified composition was 13,451,914,629 bytes with SHA256 `f9d5f3ac11cd652fb699611ab9636b11ff728168545221aaf216b08b4b153afb`. All 168 expected output tensor hashes matched. The other 569 tensors, including the 81 DFlash 2 tensors, and all non-GGUF sections matched the reconstructed stock pack.
 
 The public launcher passed `--check-sandbox` and loaded the reconstructed pack on RTX 5080 at a 270336-token context cap. `bash scripts/smoke.sh 270336` returned 391. In a separate sandboxed Pi call with search disabled, the model read a workspace file through a tool and returned the expected marker. Both inference requests carried `reasoning_effort: high`. The follow-up contained the exact `reasoning_content` received before the tool call. CPU dry runs also checked the four explicit fallback profiles.
+
+## Native GSQ runtime promotion (2026-12-06)
+
+The serving runtime now pins official Basalt `828b2434d6fc6b35d5dc87f8ed72f6718f7c34b6`
+and unmodified source tree `c0843cc00f42dd7fcde011c6f35d66f1ad6edd11`.
+GSQ is native upstream (ancestor `a1915ba4`); the installer does not apply the
+historical runtime patch. The converter remains tree
+`0026804d2191e2c55ff7cb4d9eddfa122f4ac511`, and model recipes, package contents,
+identities and verification stamps are unchanged. Old runtime directories and
+historical patch assets remain available for rollback with the prior repository
+revision.
+
+The [sanitized local comparison](benchmarks/native-gsq-828b.json) records 6/6
+passing cold tasks for each cache-off arm. Median full cold task time was 98.32 s
+for the baseline and 91.45 s for the native candidate; the median paired
+candidate-minus-baseline difference was -7.97 s. These are full Pi task times,
+not a controlled decode throughput claim. Private prompts, task source, responses
+and local paths are excluded from the published aggregate.
+
+Disk-cache trials hit the host memory guard at 977 MiB and 370 MiB available
+Windows RAM, respectively, and left no snapshot files after shutdown. They do
+not establish successful persistent prefix reuse. The public launcher therefore
+sets `--conversation-cache-disk-mib 0` explicitly and replaces the old one-slot
+CLI spelling with `--max-running 1`. Caveling step100 remains the default, with
+270336 context, FP8 KV, spec 8, suffix draft 0, eight CPU workers, 768 MiB VRAM
+reserve, 4096 MiB RAM reserve, vision off and high Pi wire reasoning. Existing
+context-dependent defaults and explicit profile choices are preserved.
+
+Public installer CPU validation used a fresh private WSL state, the immutable
+converter symlink, CUDA toolkit 13.0.2 (compiler 13.0.88), GCC 13, SM120 and two
+jobs. `bash scripts/build.sh` completed successfully, including the native
+mixed-expert CPU parity check (1/1 passed). The resulting binary SHA256 was
+`39df4c0df6f69210531d820c397c49a32e1dff8e43d6ddc7ec9cab8bfa7854c9`.
+Twenty profile/context argument checks and the default sandbox dry-run passed.
+
+The foreground launcher now requests shutdown through its private bridge while
+keeping the bubblewrap supervisor alive. The service coalesces stop requests to
+one backend TERM, permits 30 seconds for cleanup and escalates to kill with exit
+124 on timeout; the outer supervisor has a 40-second final bound. Intentional
+TERM/Ctrl-C stops return zero, while abnormal backend exit codes are preserved.
+
+Both the managed WSL launcher and the public launcher ran with their default
+profile on the Windows/WSL2 RTX 5080 host (16 GiB VRAM, 32 GiB system RAM).
+The public test reused the previously verified Caveling package. Each run used
+the private Unix socket, retrieved a marker from the beginning of a long Pi
+session, then read a file using a tool. Pi sent `reasoning_effort: high` on both
+requests and replayed the exact nonempty `reasoning_content` after the tool call.
+
+| Launch | First prompt tokens | Follow-up prompt tokens | Minimum available Windows RAM |
+| --- | ---: | ---: | ---: |
+| Managed WSL launcher | 262450 | 262535 | 2921 MiB |
+| Public installer and launcher | 262390 | 262464 | 3184 MiB |
+
+Both servers logged an orderly shutdown. The public launcher exited with status
+0 and removed its socket and readiness file.
