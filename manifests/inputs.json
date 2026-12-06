@@ -81,6 +81,20 @@
       "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted/resolve/14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2/adapter_model.safetensors",
       "bytes": 53507400,
       "sha256": "fbe6a110c14435d6ccaede0f9d3e0ecb8040f5c16029a6d5e38bbd77858b0b12"
+    },
+    {
+      "local": "caveling-ad83648/LICENSE",
+      "url": "https://huggingface.co/caveman-so/caveling-2-mini/resolve/ad836484fd04b88d64910de09c9ec5cdb9912282/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "license": "apache-2.0"
+    },
+    {
+      "local": "caveling-ad83648/README.md",
+      "url": "https://huggingface.co/caveman-so/caveling-2-mini/resolve/ad836484fd04b88d64910de09c9ec5cdb9912282/README.md",
+      "sha256": "fbeffb9860d12a2ee102bdb8063ad0c6e306c2dbd8096fb549f8ec98b98d5613",
+      "bytes": 75919,
+      "license": "apache-2.0"
     }
   ],
   "verified_date": "2026-11-30"

@@ -89,8 +89,8 @@ def main():
         if a.model not in [model.get('id') for model in api('/v1/models').get('data', [])]:
             ap.error('Selected endpoint does not advertise --model')
         active = api('/_inkling/service', optional=True)
-        if (isinstance(active, dict) and active.get('profile') == 'pi'
-                and active.get('model_file') == PROFILES['pi']['file']
+        if (isinstance(active, dict) and active.get('profile') in ('pi', 'caveling-step100')
+                and active.get('model_file') == PROFILES[active['profile']]['file']
                 and active.get('reasoning_effort') == 'high'):
             reasoning_effort = 'high'
 

@@ -23,15 +23,17 @@ def digest(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('profile', nargs='?', choices=['pi', 'pi-preview', 'gsq', 'mx8', 'both'], default='pi')
+    ap.add_argument('profile', nargs='?', choices=['caveling-step100', 'pi', 'pi-preview', 'gsq', 'mx8', 'both'], default='caveling-step100')
     ap.add_argument('--dry-run', action='store_true', help='Print selected pinned inputs without downloading')
     a = ap.parse_args()
     for item in json.loads((ROOT / 'manifests/inputs.json').read_text())['files']:
+        if item['local'].startswith('caveling-ad83648/') and a.profile != 'caveling-step100':
+            continue
         if item['local'].startswith('pi/') and a.profile != 'pi-preview':
             continue
         if a.profile == 'mx8' and item['local'].startswith('gsq/'):
             continue
-        if item['local'].startswith('pi-step100/') and a.profile != 'pi':
+        if item['local'].startswith('pi-step100/') and a.profile not in ('pi', 'caveling-step100'):
             continue
         if a.dry_run:
             print(json.dumps(item))
@@ -50,6 +52,10 @@ def main():
             raise SystemExit(f'Checksum mismatch: {partial}; remove partial explicitly before retrying')
         partial.replace(out)
         print(f'Verified: {item["local"]}', flush=True)
+
+    if a.profile == 'caveling-step100':
+        from caveling_ranges import download
+        download(dry_run=a.dry_run)
 
 
 if __name__ == '__main__':

@@ -27,7 +27,15 @@ community merge, not an official pristine BF16 adapted release.
 Step100 Pi LoRA by Harness Hub — Apache License 2.0 model-card metadata
 https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted
 Pinned revision: 14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2
-The default pi pack merges this adapter into verified quantized GSQ attention
+The explicit pi pack merges this adapter into verified quantized GSQ attention
 weights with 128-row FP32 delta blocks and Q8_0 requantization. This community
 quantized-base merge is not an official pristine BF16 adapted release. Preserve
 upstream model and adapter licenses when redistributing derived weights.
+
+Caveling attention by caveman-so — Apache License 2.0
+https://huggingface.co/caveman-so/caveling-2-mini
+Pinned revision: ad836484fd04b88d64910de09c9ec5cdb9912282
+The default caveling-step100 pack replaces 168 attention tensors from native
+BF16 Caveling, composing the Harness Hub step100 adapter before a single Q8_0
+quantization on 96 q/k/v/o tensors. Other tensors and sections remain stock GSQ
+with IncoAI DFlash2. This community composition is not the full Caveling model.

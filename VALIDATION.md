@@ -192,3 +192,17 @@ and sandboxed Pi sent `reasoning_effort: high` and replayed the model's exact
 `reasoning_content` after a real file read. Dry-run comparisons also confirmed
 the same backend arguments for the default, preview, GSQ 384K, MX8 and a tuned
 profile, with the runtime mount updated in each case.
+
+## Caveling step100 pilot (2026-12-06)
+
+The [sanitized aggregate](benchmarks/caveling-step100-pilot.json) compares prior step100, Caveling attention alone, and Caveling attention composed with step100 on RTX 5080 using the pinned e967 GSQ runtime. Each arm had four valid local Pi tasks and passed 2/4, 3/4, and 3/4 respectively. The long-context subset accounted for two of those four tasks and passed 1/2, 2/2, and 2/2. The aggregate includes metrics and task labels. The fixtures, prompts and raw logs stayed in the local test workspace.
+
+On the two common passing tasks, total wall time was 110.574 s for prior step100 and 89.987 s for the composition (18.6% lower); output tokens were 6736 versus 3822, and estimated reasoning tokens 4361 versus 1751. Common-pass selection must not be interpreted as an unbiased overall speed or quality estimate. Warm decode was 149.07 versus 215.58 tokens/s, and draft acceptance 68.84% versus 81.44%, over 7 and 6 warm requests. Workload/output differences remain confounders. The composed arm reached 261182 prompt tokens, with sampled host free RAM as low as 2107 MiB and peak GPU usage 15808 MiB. These figures do not establish a safe universal memory margin.
+
+The publication checks use a separate reconstruction of the tensors and sections from the same pinned inputs. The pilot used the historical local container. The composition manifest pins source ranges and output tensor digests independently of the builder.
+
+### Default-profile reconstruction (2026-12-06)
+
+The default `bash scripts/prepare-packs.sh` ran in a fresh WSL state with the pinned converter and previously cached inputs. It fetched one uncached native Caveling BF16 range from Hugging Face, verified all 168 input ranges, and assembled the stock GSQ and composed packs from scratch. The verified composition was 13,451,914,629 bytes with SHA256 `f9d5f3ac11cd652fb699611ab9636b11ff728168545221aaf216b08b4b153afb`. All 168 expected output tensor hashes matched. The other 569 tensors, including the 81 DFlash 2 tensors, and all non-GGUF sections matched the reconstructed stock pack.
+
+The public launcher passed `--check-sandbox` and loaded the reconstructed pack on RTX 5080 at a 270336-token context cap. `bash scripts/smoke.sh 270336` returned 391. In a separate sandboxed Pi call with search disabled, the model read a workspace file through a tool and returned the expected marker. Both inference requests carried `reasoning_effort: high`. The follow-up contained the exact `reasoning_content` received before the tool call. CPU dry runs also checked the four explicit fallback profiles.

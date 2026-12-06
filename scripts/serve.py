@@ -24,8 +24,8 @@ REFERENCE = {**{key:value['reference_sha256'] for key,value in PROFILES.items()}
 
 def command(profile, context=None, expert_cache=None, vram_reserve_mib=None, pool_workers=None):
     context = context if context is not None else 270336
-    selected = profile in ('gsq', 'pi', 'pi-preview') and context == 270336
-    tuned = profile in ('gsq', 'pi', 'pi-preview') and context == 393216
+    selected = profile in ('gsq', 'pi', 'pi-preview', 'caveling-step100') and context == 270336
+    tuned = profile in ('gsq', 'pi', 'pi-preview', 'caveling-step100') and context == 393216
     if expert_cache is None and tuned:
         expert_cache = 450
     if vram_reserve_mib is None:
@@ -56,7 +56,7 @@ def sandbox(cuda):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--profile', choices=NAMES, default='pi')
+    ap.add_argument('--profile', choices=NAMES, default='caveling-step100')
     ap.add_argument('--context', type=int,
                     help='total context cap (default: 270336); GSQ larger window: 393216')
     ap.add_argument('--expert-cache', type=int,

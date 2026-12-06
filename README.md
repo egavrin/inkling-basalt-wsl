@@ -1,6 +1,6 @@
 # Inkling 2 Mini + Basalt on WSL2
 
-Reproduce and run **GSQ-RCO IQ3_S + IncoAI DFlash 2 + Harness Hub step100 LoRA** (the `pi` default, with Pi wire reasoning `high`), or roll back to **Pi-preview**, stock **GSQ** or **MX8 + the same DFlash 2 checkpoint** in a private WSL2 GPU sandbox. The source, model inputs, conversion settings, tensor hashes and default launch arguments are pinned. Everything lives in this checkout or the explicit `INKLING_STATE` directory; no pre-existing personal project is required.
+Reproduce and run **Caveling attention + GSQ-RCO IQ3_S + IncoAI DFlash 2 + Harness Hub step100 LoRA** (the `caveling-step100` default, with Pi wire reasoning `high`), or roll back to **Pi step100**, **Pi-preview**, stock **GSQ** or **MX8 + the same DFlash 2 checkpoint** in a private WSL2 GPU sandbox. The source, model inputs, conversion settings, tensor hashes and default launch arguments are pinned. Everything lives in this checkout or the explicit `INKLING_STATE` directory; no pre-existing personal project is required.
 
 This is a community setup, not an official release from Thinking Machines, ISTA-DASLab, IncoAI or Basalt. Models retain their upstream licenses. See [MODEL-NOTICE.txt](MODEL-NOTICE.txt) and [MODEL-LICENSE.txt](MODEL-LICENSE.txt).
 
@@ -36,11 +36,11 @@ bash scripts/prepare-packs.sh
 
 Keep these two environment variables set in each terminal. Without `INKLING_STATE`, scripts use `.state/` under this checkout. Without `CUDA_HOME`, they use `/usr/local/cuda-13.0`. No files in either location should be committed.
 
-`bash scripts/prepare-packs.sh gsq|mx8|both` selects the original stock outputs. The default `pi` builds stock GSQ and applies the pinned Pi adapter. MX8-only skips the 11.4 GB GSQ input and intermediate. GSQ still needs the official MX8 input for shared sections. `pack.py verify gsq|mx8|both` similarly scopes verification. Input downloads can be run separately with `python3 scripts/download.py pi|pi-preview|gsq|mx8|both`.
+`bash scripts/prepare-packs.sh gsq|mx8|both` selects the original stock outputs. The default `caveling-step100` builds stock GSQ, replaces attention from pinned Caveling BF16 ranges and composes the step100 adapter before quantization. Explicit `pi` preserves the prior quantized-base step100 recipe. MX8-only skips the 11.4 GB GSQ input and intermediate. GSQ still needs the official MX8 input for shared sections. `pack.py verify gsq|mx8|both` similarly scopes verification. Input downloads can be run separately with `python3 scripts/download.py caveling-step100|pi|pi-preview|gsq|mx8|both`.
 
 `build.sh` preserves the legacy converter at `$INKLING_STATE/basalt` (tree `0026804d2191e2c55ff7cb4d9eddfa122f4ac511`), creating it with the original four cherry-picks only on a clean install. The serving runtime is built separately at `$INKLING_STATE/runtime/e967a2a5-gsq`, from official Basalt `e967a2a5ce36364e30b1c5c2582bab69c15c0840` plus the [exact GSQ patch](patches/README.md). Both the patch checksum and resulting Git tree are checked against [runtime pins](manifests/runtime.json). The build uses CUDA 13.0, GCC 13, SM120 and two jobs (`BUILD_JOBS` overrides this), runs the native mixed-expert CPU parity check, and records the actual binary SHA256 and source pins in `runtime-build.json`. Python conversion/runtime dependencies stay in the private venv. Native binary hashes can differ across build environments.
 
-For an in-place upgrade, stop your foreground server, update this checkout, retain the same `INKLING_STATE` and `CUDA_HOME`, and run `bash scripts/build.sh`, then `python3 scripts/serve.py`. Existing verified packs, verification stamps and converter files are reused; no model download or reconversion is needed. The old `$INKLING_STATE/build`, converter checkout and `binary.sha256` are retained. New runtime builds use `$INKLING_STATE/build-e967a2a5-gsq`. A changed runtime source/tree or binary fails verification rather than being silently reused. New source checkouts are verified in a unique `.partial.*` directory before promotion; an interrupted checkout can be inspected separately while a retry creates fresh staging.
+For an in-place upgrade, stop your foreground server, update this checkout, retain the same `INKLING_STATE` and `CUDA_HOME`, and run `bash scripts/build.sh`, then `bash scripts/prepare-packs.sh` and `python3 scripts/serve.py`. Existing verified stock packs, adapter inputs, verification stamps and converter files are reused; the new Caveling attention ranges and composed pack are built separately. To retain the prior model without creating the new pack, serve explicitly with `--profile pi`. The old `$INKLING_STATE/build`, converter checkout and `binary.sha256` are retained. New runtime builds use `$INKLING_STATE/build-e967a2a5-gsq`. A changed runtime source/tree or binary fails verification rather than being silently reused. New source checkouts are verified in a unique `.partial.*` directory before promotion; an interrupted checkout can be inspected separately while a retry creates fresh staging.
 
 `prepare-packs.sh` downloads pinned upstream files with resumable curl transfers and SHA256 checks. It converts the GSQ target using the pinned Basalt converter, recreates all 81 DFlash tensors using Basalt's upstream `Dflash2` implementation, and attaches those exact tensors to both targets. DSpark tensors/settings are removed. Existing completed packs are verified rather than overwritten. A checksum failure requires explicit inspection/removal of the reported corrupt file before retrying.
 
@@ -49,14 +49,30 @@ Each completed pack must match the reference manifest for every target tensor, e
 To repeat full verification later:
 
 ```bash
-"$INKLING_STATE/venv/bin/python" scripts/pack.py verify
+"$INKLING_STATE/venv/bin/python" scripts/caveling-pack.py verify
 ```
 
 The stock profiles are assembled from public Hugging Face inputs. The resulting `.basalt` files live under `$INKLING_STATE/models/` and can be reused on another compatible installation after `pack.py verify gsq|mx8|both`.
 
-## Step100 merge and interactive Pi with Exa
+## Caveling default and retained Pi profiles
 
-The default `prepare-packs.sh` builds `Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2-Pi-14b5b5a.basalt` and records its actual hash in `pack-verification.json`. The adapter is [harness-hub/Inkling-2-Mini-pi-adapted](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted/tree/14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2), revision `14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2` (step100), root `adapter_model.safetensors` (53,507,400 bytes, SHA256 `fbe6a110c14435d6ccaede0f9d3e0ecb8040f5c16029a6d5e38bbd77858b0b12`). Its config is preserved in `manifests/pi-adapter-config.json`. Downloads go to `inputs/pi-step100/`; merge intermediates go to `pi-step100-merge/` under the state directory.
+The default pack is `Caveling-2-Mini-GSQ-RCO-IQ3_S-DFlash2-Pi-14b5b5a.basalt`. It uses revision `ad836484fd04b88d64910de09c9ec5cdb9912282` of the native `model-00001-of-00001.safetensors` (19,526,019,168 bytes, LFS SHA256 `f4514b9cf240035db5039b8874090fa893fa399df7598e980998ea2ce3a32d07`). The recipe downloads 168 BF16 attention ranges (1,290,829,824 bytes) with pinned offsets, geometry, source SHA256 and expected quantized tensor SHA256. Each partial range resumes with an exact HTTP Range request and passes verification before atomic promotion. The cache is `inputs/caveling-ad83648/`. Intermediates go to `caveling-step100-merge/` under `INKLING_STATE`. [Caveling source](https://huggingface.co/caveman-so/caveling-2-mini/tree/ad836484fd04b88d64910de09c9ec5cdb9912282) · [Composition manifest](manifests/caveling-step100-equivalence.json)
+
+For q/k/v/o (96 tensors), the builder adds rank-32, alpha-64 step100 LoRA in FP32 using 128-row blocks to the original Caveling BF16 values, then quantizes once to Q8_0. The other 72 attention tensors are plain Caveling Q8_0. The recipe uses stock GSQ for the other 569 tensors and the remaining sections, including experts, tokenizer, norms, convolution, vision and all 81 DFlash tensors. It loads weight data directly and uses the runtime's default LoopCD alpha of 0.
+
+`caveling-pack.py` verifies stock equivalence first, all replaced tensor digests, unchanged tensor and section bytes, and geometry through the verified baseline. Reconstructed metadata and container layout can differ from the historical pack, whose SHA256 was `94dbd98f61996c832de17f8d72d31475af63dede805d5f1e9adf181d84f7783e`. The actual verified output SHA256 is recorded in `pack-verification.json` and used by the launcher. Existing outputs are verified; new output is promoted atomically only after verification.
+
+```bash
+"$INKLING_STATE/venv/bin/python" scripts/caveling-pack.py verify
+python3 scripts/download.py --dry-run
+python3 scripts/serve.py --dry-run
+```
+
+The [sanitized four-task pilot](benchmarks/caveling-step100-pilot.json) and [method and limits](VALIDATION.md#caveling-step100-pilot-2026-12-06) explain the default selection. This small pilot does not establish general quality or memory safety across workloads.
+
+## Retained step100 merge and interactive Pi with Exa
+
+Explicit `prepare-packs.sh pi` builds `Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2-Pi-14b5b5a.basalt` and records its actual hash in `pack-verification.json`. The adapter is [harness-hub/Inkling-2-Mini-pi-adapted](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted/tree/14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2), revision `14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2` (step100), root `adapter_model.safetensors` (53,507,400 bytes, SHA256 `fbe6a110c14435d6ccaede0f9d3e0ecb8040f5c16029a6d5e38bbd77858b0b12`). Its config is preserved in `manifests/pi-adapter-config.json`. Downloads go to `inputs/pi-step100/`; merge intermediates go to `pi-step100-merge/` under the state directory.
 
 The explicit `pi-preview` profile retains revision `7788a5325f3223440e2812a02ecc7759f77f344a`, adapter SHA256 `772f1b9a4585448106929b5c3a8540ef1a523d85c2a4694f37d8d5380bb3c903`, the existing `inputs/pi/` and `pi-merge/` directories and the `Pi-7788a53.basalt` filename. Its pins are in `manifests/pi-preview-adapter-config.json` and `manifests/pi-preview-equivalence.json`. An old verification stamp named `pi` is accepted for preview only when its full filename identifies the preview pack. New verification migrates that stamp to `pi-preview`; step100 has its own stamp and never overwrites preview weights.
 
@@ -88,7 +104,7 @@ python3 scripts/pi-workspace.py "$HOME/inkling-workspace"
 python3 scripts/pi-workspace.py "$HOME/inkling-workspace" --no-search
 ```
 
-The normal entrypoint is an interactive Pi session. `--prompt '...'` supplies an initial prompt; `--print --prompt '...'` or `--json --prompt '...'` runs one turn; `--continue` resumes the workspace session. `--endpoint-socket PATH` can select another private inference socket. By default the launcher uses `$INKLING_STATE/run/inference.sock`, checks health and the stable `inkling-2-mini` alias, and obtains the served context cap. It queries `GET /_inkling/service` on that same socket: the managed service reports the profile derived from its actual backend model path. Only step100 selects wire `reasoning_effort: high`; preview, stock and legacy endpoints retain `none`. There is no desired-config or stale sidecar lookup. Pi native thinking stays `off`, while the extension sets the wire effort and preserves the existing payload, including `reasoning_content` on tool follow-ups. Relaunch Pi after changing the backend. A CPU-only startup/isolation check is available with `--check --no-search`; it requires installed Pi dependencies but does not need a model server. `--check` with search enabled additionally requires the credential and starts the broker without issuing search.
+The normal entrypoint is an interactive Pi session. `--prompt '...'` supplies an initial prompt; `--print --prompt '...'` or `--json --prompt '...'` runs one turn; `--continue` resumes the workspace session. `--endpoint-socket PATH` can select another private inference socket. By default the launcher uses `$INKLING_STATE/run/inference.sock`, checks health and the stable `inkling-2-mini` alias, and obtains the served context cap. It queries `GET /_inkling/service` on that same socket: the managed service reports the profile derived from its actual backend model path. Both `caveling-step100` and `pi` select wire `reasoning_effort: high`; preview, stock and legacy endpoints retain `none`. There is no desired-config or stale sidecar lookup. Pi native thinking stays `off`, while the extension sets the wire effort and preserves the existing payload, including `reasoning_content` on tool follow-ups. Relaunch Pi after changing the backend. A CPU-only startup/isolation check is available with `--check --no-search`; it requires installed Pi dependencies but does not need a model server. `--check` with search enabled additionally requires the credential and starts the broker without issuing search.
 
 Pi enables native Code Mode, tool discovery, workspace file tools, and `web_search`. Ask for a web search or call `tools.web_search({query:"...", numResults:3})` within Code Mode. The model and Pi each have a private network namespace with no general outbound access. Pi can reach only the mounted inference socket and the search broker socket. The **host-only broker** reads `$INKLING_STATE/.env`, sends HTTPS solely to `https://api.exa.ai/search`, bounds requests/results, strips provider errors/headers, and returns titles, URLs and highlights. It never passes the credential into Pi's environment, mounts or logs. `--no-search` omits both the broker and search extension. Exa requests send the requested search text to Exa and may incur usage charges.
 
@@ -114,7 +130,7 @@ python3 scripts/serve.py --profile mx8
 
 ```bash
 python3 scripts/serve.py --check-sandbox
-python3 scripts/serve.py # default: pi
+python3 scripts/serve.py # default: caveling-step100
 # Or, after stopping the first server with Ctrl-C:
 python3 scripts/serve.py --profile mx8
 ```
@@ -126,14 +142,14 @@ The profiles use these defaults:
 | Setting | Value |
 | --- | --- |
 | Context cap | 270336 total tokens for all profiles |
-| Expert cache | 450 for Pi (step100 or preview)/GSQ at 393216, automatic otherwise |
+| Expert cache | 450 for Caveling/Pi (step100 or preview)/GSQ at 393216, automatic otherwise |
 | KV cache | FP8 |
 | DFlash speculative window | 8 |
 | Suffix/prompt-lookup draft | 0 |
 | Parallel slots | 1 |
 | Vision | off |
-| CPU workers | 8 for Pi (step100 or preview)/GSQ at 270336, 10 otherwise |
-| VRAM reserve | 768 MiB for Pi (step100 or preview)/GSQ at 270336 or 393216, 512 MiB otherwise |
+| CPU workers | 8 for Caveling/Pi (step100 or preview)/GSQ at 270336, 10 otherwise |
+| VRAM reserve | 768 MiB for Caveling/Pi (step100 or preview)/GSQ at 270336 or 393216, 512 MiB otherwise |
 | RAM reserve | 4096 MiB |
 | Token fitting | `--fit-max-tokens` |
 | API model alias | `inkling-2-mini` for all profiles |
@@ -273,6 +289,7 @@ Reconstruction writes new packaging metadata and offsets. `pack.py` verifies all
 - [ISTA-DASLab GSQ-RCO](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/tree/3e3884f326a07e2df6d01122508c507cdf6f6dd1): IQ3_S quantization, Apache-2.0 metadata.
 - [Jesús Gulfo's Basalt](https://github.com/jesdga95/basalt): engine and converters, MIT; [official MX8 pack](https://huggingface.co/jesdga/Inkling-2-Mini-Basalt/tree/c2afac3adb772e14d77b2ea2ac7068ad4460e932), Apache-2.0.
 - [IncoAI DFlash 2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2/tree/4f9088ea66c21f2b99ed657d1941c306b03e84d2): speculative drafter, Apache-2.0 metadata.
+- [Caveling native attention](https://huggingface.co/caveman-so/caveling-2-mini/tree/ad836484fd04b88d64910de09c9ec5cdb9912282): caveman-so, Apache-2.0, pinned native BF16 ranges composed with step100.
 - [Harness Hub step100 adapter](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted/tree/14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2): Pi LoRA; see upstream licensing and [MODEL-NOTICE.txt](MODEL-NOTICE.txt).
 - [Harness Hub Pi-preview adapter](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-preview/tree/7788a5325f3223440e2812a02ecc7759f77f344a): experimental Pi LoRA, Apache-2.0 model-card metadata.
 - Basalt contributors to PR #750 and #799 supplied the pinned DFlash/mixed-IQ support used here.

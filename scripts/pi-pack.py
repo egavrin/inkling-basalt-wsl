@@ -160,7 +160,7 @@ def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action', choices=['build', 'verify'])
-    ap.add_argument('--profile', choices=PROFILES, default='pi')
+    ap.add_argument('--profile', choices=('pi', 'pi-preview'), default='pi')
     a = ap.parse_args()
     global PROFILE, WORK, OUT, EXPECTED, ADAPTER_SHA
     PROFILE = a.profile

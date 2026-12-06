@@ -1,0 +1,166 @@
+{
+  "common_passes": [
+    "incremental-build-planner",
+    "leased-job-queue"
+  ],
+  "pairs_vs_step100": {
+    "caveling": {
+      "cases": [
+        "incremental-build-planner",
+        "leased-job-queue"
+      ],
+      "baseline": {
+        "total_wall_s": 110.57417225500012,
+        "output_tokens": 6736,
+        "reasoning_tokens_est": 4361,
+        "tool_calls": 15
+      },
+      "candidate": {
+        "total_wall_s": 97.52249232799977,
+        "output_tokens": 4886,
+        "reasoning_tokens_est": 2198,
+        "tool_calls": 14
+      }
+    },
+    "caveling-step100": {
+      "cases": [
+        "incremental-build-planner",
+        "leased-job-queue"
+      ],
+      "baseline": {
+        "total_wall_s": 110.57417225500012,
+        "output_tokens": 6736,
+        "reasoning_tokens_est": 4361,
+        "tool_calls": 15
+      },
+      "candidate": {
+        "total_wall_s": 89.98663911100039,
+        "output_tokens": 3822,
+        "reasoning_tokens_est": 1751,
+        "tool_calls": 13
+      }
+    }
+  },
+  "arms": {
+    "step100": {
+      "n_valid": 4,
+      "passed": [
+        "incremental-build-planner",
+        "leased-job-queue"
+      ],
+      "common_wall_s": 110.57417225500012,
+      "common_reasoning_tokens_est": 4361,
+      "common_output_tokens": 6736,
+      "common_tool_calls": 15,
+      "warm_decode_tps": 149.07298963604623,
+      "warm_draft_accept_pct": 68.84232740428098,
+      "warm_requests": 7,
+      "max_prompt": 262634,
+      "min_host_ram_mib": 2084,
+      "peak_gpu_used_mib": 15831,
+      "long": [
+        {
+          "case": "leased-job-queue",
+          "passed": true,
+          "wall_s": 96.15522058999977,
+          "first_cache": 3013,
+          "first_ttft_s": 71.0
+        },
+        {
+          "case": "catalog-keyset-pages",
+          "passed": false,
+          "wall_s": 106.49155503400016,
+          "first_cache": 3013,
+          "first_ttft_s": 77.9
+        }
+      ],
+      "median_pi_s": 59.939132919500025
+    },
+    "caveling": {
+      "n_valid": 4,
+      "passed": [
+        "incremental-build-planner",
+        "leased-job-queue",
+        "catalog-keyset-pages"
+      ],
+      "common_wall_s": 97.52249232799977,
+      "common_reasoning_tokens_est": 2198,
+      "common_output_tokens": 4886,
+      "common_tool_calls": 14,
+      "warm_decode_tps": 194.80210633599455,
+      "warm_draft_accept_pct": 79.27844588344126,
+      "warm_requests": 7,
+      "max_prompt": 262262,
+      "min_host_ram_mib": 2870,
+      "peak_gpu_used_mib": 15812,
+      "long": [
+        {
+          "case": "leased-job-queue",
+          "passed": true,
+          "wall_s": 87.60721987499983,
+          "first_cache": 3013,
+          "first_ttft_s": 69.6
+        },
+        {
+          "case": "catalog-keyset-pages",
+          "passed": true,
+          "wall_s": 90.88016012299977,
+          "first_cache": 3013,
+          "first_ttft_s": 70.2
+        }
+      ],
+      "median_pi_s": 53.458456015499905
+    },
+    "caveling-step100": {
+      "n_valid": 4,
+      "passed": [
+        "incremental-build-planner",
+        "leased-job-queue",
+        "catalog-keyset-pages"
+      ],
+      "common_wall_s": 89.98663911100039,
+      "common_reasoning_tokens_est": 1751,
+      "common_output_tokens": 3822,
+      "common_tool_calls": 13,
+      "warm_decode_tps": 215.5757506039342,
+      "warm_draft_accept_pct": 81.43627590122055,
+      "warm_requests": 6,
+      "max_prompt": 261182,
+      "min_host_ram_mib": 2107,
+      "peak_gpu_used_mib": 15808,
+      "long": [
+        {
+          "case": "leased-job-queue",
+          "passed": true,
+          "wall_s": 80.57773359900011,
+          "first_cache": 3013,
+          "first_ttft_s": 68.9
+        },
+        {
+          "case": "catalog-keyset-pages",
+          "passed": true,
+          "wall_s": 82.72792741399962,
+          "first_cache": 3013,
+          "first_ttft_s": 69.1
+        }
+      ],
+      "median_pi_s": 48.640076726499956
+    }
+  },
+  "provenance": {
+    "date": "2026-12-06",
+    "gpu": "RTX 5080",
+    "runtime_commit": "e967a2a5ce36364e30b1c5c2582bab69c15c0840",
+    "runtime": "pinned GSQ patch",
+    "context": 270336,
+    "kv": "fp8",
+    "spec": 8,
+    "suffix_draft": 0,
+    "pool_workers": 8,
+    "vram_reserve_mib": 768,
+    "loopcd_alpha": 0,
+    "reasoning_effort": "high",
+    "candidate_reference_sha256": "94dbd98f61996c832de17f8d72d31475af63dede805d5f1e9adf181d84f7783e",
+    "limitations": "Four local tasks per arm; private fixtures excluded. Common-pass timing is conditional on both arms passing, not overall quality. Estimated reasoning tokens; variable warm request counts; sampled host memory."
+  }
+}

@@ -1,5 +1,11 @@
 """Pinned adapted profiles; preview keeps its original on-disk paths."""
 PROFILES = {
+    'caveling-step100': {
+        'file': 'Caveling-2-Mini-GSQ-RCO-IQ3_S-DFlash2-Pi-14b5b5a.basalt',
+        'input': 'pi-step100', 'work': 'caveling-step100-merge', 'manifest': 'caveling-step100',
+        'reasoning_effort': 'high',
+        'reference_sha256': '94dbd98f61996c832de17f8d72d31475af63dede805d5f1e9adf181d84f7783e',
+    },
     'pi': {
         'file': 'Inkling-2-Mini-GSQ-RCO-IQ3_S-DFlash2-Pi-14b5b5a.basalt',
         'input': 'pi-step100', 'work': 'pi-step100-merge', 'manifest': 'pi',

@@ -1,0 +1,2703 @@
+{
+  "source_repo": "caveman-so/caveling-2-mini",
+  "source_revision": "ad836484fd04b88d64910de09c9ec5cdb9912282",
+  "adapter_revision": "14b5b5ad446a7686eb9cc9f0accfc4e7e4cb0ec2",
+  "math": "Pinned Basalt Q8_0(FP32(Caveling BF16) + 2 * FP32(B) @ FP32(A), 128-row blocks) on 96 overlapping Pi tensors; Q8_0(Caveling BF16) on others. No intermediate quantization in composed arm. Stock experts, tokenizer, vision, norms, convolution, DFlash and metadata unchanged.",
+  "tensors": [
+    {
+      "tensor": "blk.0.attn_q.weight",
+      "source": "model.llm.layers.0.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "c486c2ba51f91ece692f654a010f6f2a3ed58624d2323c49faa4082bdcd5e486",
+      "source_data_offsets": [
+        960511392,
+        974667168
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "470c440e821ba0745c106aec566b8da6c2918b20b975fab41bd9a507887a924f",
+      "gsq-caveling-step100_sha256": "eda93eb4b469d7505de085134e1418275fdd2f640e004f8314bea422738f3168"
+    },
+    {
+      "tensor": "blk.0.attn_k.weight",
+      "source": "model.llm.layers.0.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "47f78897c21a84d16506af7a2eaf6bba51531ce3545e06e2dbf7fa4b38fcfa9c",
+      "source_data_offsets": [
+        941637024,
+        946355616
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "d81aed7b5967f4ac27b2628c79728c9f9aa3b79fc5a0dc1f0eb582f277ed7caf",
+      "gsq-caveling-step100_sha256": "b52a4af8431e791cff4e9d1a4dfeea06760ceea7f232dc83c192f1be361f7b31"
+    },
+    {
+      "tensor": "blk.0.attn_v.weight",
+      "source": "model.llm.layers.0.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "2fee50df7bf171910394ad11b0f52a941fccc57cbc4bf8f57986b076f9863f96",
+      "source_data_offsets": [
+        976436640,
+        981155232
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "59787a1bf1fa0195d9567745aed180049ef07ce26a179293dfb463b5edcdef7d",
+      "gsq-caveling-step100_sha256": "ac06f13b7c658587f4f1afa26f8861df914f401970e7a2ff40ad61960ab135e3"
+    },
+    {
+      "tensor": "blk.0.attn_output.weight",
+      "source": "model.llm.layers.0.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "e50175b207c3f64ed996efaa00c9a5a726f3fedac1b012f0607500a206e7ec47",
+      "source_data_offsets": [
+        946355616,
+        960511392
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "36b6225c675fdeda7f1fb389dcb2bd62a02aa550af0ac306be79bcb76161e4f0",
+      "gsq-caveling-step100_sha256": "e41e8dedf9705461bcb11de4622a7f0dda72fa214ebd1e8f9d31c94713216e74"
+    },
+    {
+      "tensor": "blk.0.attn_gate.weight",
+      "source": "model.llm.layers.0.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "bb5dae5df00a6cb00e62aa752c6866a2d2d6990b13099d307a5d1e08b42e2a19",
+      "source_data_offsets": [
+        927425184,
+        941580960
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "db358114f2ed68055dfdb5c21ecdbbd5e450046e61a334eeb91577c81090d820",
+      "gsq-caveling-step100_sha256": "db358114f2ed68055dfdb5c21ecdbbd5e450046e61a334eeb91577c81090d820"
+    },
+    {
+      "tensor": "blk.0.attn_rel.weight",
+      "source": "model.llm.layers.0.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "d076d2147685422c94d90ef5f88fc8ab89f640e8feda7c4ed0ff05312fd5fbe0",
+      "source_data_offsets": [
+        974667168,
+        976436640
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "141c6dc9cc783a0bd8d7d6254af2322454e4b46c32195d4013550681663af06b",
+      "gsq-caveling-step100_sha256": "141c6dc9cc783a0bd8d7d6254af2322454e4b46c32195d4013550681663af06b"
+    },
+    {
+      "tensor": "blk.0.attn_sink.weight",
+      "source": "model.llm.layers.0.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "5781e54ac3bca66e966cd3a81ce2fe369389b31a4697b19dd33c35dc5f90f613",
+      "source_data_offsets": [
+        927314592,
+        927425184
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "3371ae964b37f46eebb3dbdf8cc8aa7666ef425a80b68584207960d28f0dd5f3",
+      "gsq-caveling-step100_sha256": "3371ae964b37f46eebb3dbdf8cc8aa7666ef425a80b68584207960d28f0dd5f3"
+    },
+    {
+      "tensor": "blk.1.attn_q.weight",
+      "source": "model.llm.layers.1.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "b26de0bf0f8266df7b5c8351012e225a29581074be485b626ddf8ff9a4a8e10b",
+      "source_data_offsets": [
+        1014987936,
+        1029143712
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "49d49262dbd5992e3dd3bf7e0ea99b905d75fe2cdedbe0e588c448ed7a30b628",
+      "gsq-caveling-step100_sha256": "543a8f3c0e64bcf7720971ccf8e887b04ec0e10c8027fb07ef30b4936353be4c"
+    },
+    {
+      "tensor": "blk.1.attn_k.weight",
+      "source": "model.llm.layers.1.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "187a8e940e679bd75c55435f4ec553e9990cdb053a32e449c5a99948b3ae013a",
+      "source_data_offsets": [
+        996113568,
+        1000832160
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "f6b88eccebd6cb0d979542132694578bd1684b2e9f1a4332e502838b6bfa56b2",
+      "gsq-caveling-step100_sha256": "74e8bac2cdda5446a3cb36ae99553194aa1dd7d54c088c55dfeac54ced1e7914"
+    },
+    {
+      "tensor": "blk.1.attn_v.weight",
+      "source": "model.llm.layers.1.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "2b066acf953a963f3f22faac7cb4c11bc197030ba5f6f4ff04203b074582e16a",
+      "source_data_offsets": [
+        1030913184,
+        1035631776
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "8fef4fde8d00ca77a1c26685f51bdde6ba7fc3802bc3e3ea9c97a1a429f3c0b7",
+      "gsq-caveling-step100_sha256": "1e15630ea11b9b4bfab87b5e4c1bf46a5d5d8921d966a89e149c4fb4180a524c"
+    },
+    {
+      "tensor": "blk.1.attn_output.weight",
+      "source": "model.llm.layers.1.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "364b1438a800ab511bf64916e9adb4ba812c525fddb4d0ddcf77310ece34d946",
+      "source_data_offsets": [
+        1000832160,
+        1014987936
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "a896bdb6bf9e73fa8fa74fd82da5791a32d779695741eb5b8512b23a064112d4",
+      "gsq-caveling-step100_sha256": "b6ae80842ff12733e25c5a89ffd59fecc76f443c23d8bfed60e13d86d0d42f38"
+    },
+    {
+      "tensor": "blk.1.attn_gate.weight",
+      "source": "model.llm.layers.1.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "bbeb5440eec352c06d91ea855a14d14129ca69a1d802bf2106ca81a7abfdbe11",
+      "source_data_offsets": [
+        981901728,
+        996057504
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "63dfada9b58fb474dcdd6a264706433056e6a1c411ce58fe4549a1fee596b410",
+      "gsq-caveling-step100_sha256": "63dfada9b58fb474dcdd6a264706433056e6a1c411ce58fe4549a1fee596b410"
+    },
+    {
+      "tensor": "blk.1.attn_rel.weight",
+      "source": "model.llm.layers.1.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "07335fb8cc413f1f7892af5eba719d6c86fe66c689720b4e419920dc7229aada",
+      "source_data_offsets": [
+        1029143712,
+        1030913184
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "dbeb0ffaad6b97536e091572ff71c7e3e86c719f0ea80bd0e3a5cd8e3f64e7b4",
+      "gsq-caveling-step100_sha256": "dbeb0ffaad6b97536e091572ff71c7e3e86c719f0ea80bd0e3a5cd8e3f64e7b4"
+    },
+    {
+      "tensor": "blk.1.attn_sink.weight",
+      "source": "model.llm.layers.1.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "c0aa0d26dc84880b88c310702a5e567c011af760e8d6537bf7a4aa8f797aaa08",
+      "source_data_offsets": [
+        981791136,
+        981901728
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "88f2e4e60a4b96bb2f2c34b87488e67305cf98bc7567fddf0785756a32ae983c",
+      "gsq-caveling-step100_sha256": "88f2e4e60a4b96bb2f2c34b87488e67305cf98bc7567fddf0785756a32ae983c"
+    },
+    {
+      "tensor": "blk.2.attn_q.weight",
+      "source": "model.llm.layers.2.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "1a0724e5477a49fd24918042143748c325fb88b6e7d3ce93280ded9322fbd8f1",
+      "source_data_offsets": [
+        1652586912,
+        1666742688
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "919fb0d7bf964a92e87ddd40f660dd221695c591e7d124670f560b8de4de42fd",
+      "gsq-caveling-step100_sha256": "4758b5c1264412c9bc2fe8b326738a7edf6558d845c656d687f24e3d17dfce27"
+    },
+    {
+      "tensor": "blk.2.attn_k.weight",
+      "source": "model.llm.layers.2.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "526198418dc7196123483d33bf9452c8c78ca7f011abfaff9fd935549e096f9d",
+      "source_data_offsets": [
+        1633712544,
+        1638431136
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "0216b2c98f25ddf5f33effa2db3abef49a493928a33d4f69d47abc005cf55f1c",
+      "gsq-caveling-step100_sha256": "736df126711c637dfcfd332081dafb4fb3f5f151e6ab6eb3dcd493d15b1f9eb0"
+    },
+    {
+      "tensor": "blk.2.attn_v.weight",
+      "source": "model.llm.layers.2.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "a8846b5c928828a950039a829dcbdcaa876d02c135a195a9b7b1846dee2f31c2",
+      "source_data_offsets": [
+        1668512160,
+        1673230752
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "2ade378b3989f3c0e73a953f9f91ad1425a58cef68430cda23b53dfc07882d5c",
+      "gsq-caveling-step100_sha256": "66175f506becf8e27631c76ff74bbfbf1da75591ca2de2939570c1fcfdd68619"
+    },
+    {
+      "tensor": "blk.2.attn_output.weight",
+      "source": "model.llm.layers.2.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "841d131f6c7b84c361d5e133af324dcf2dab0039ca278fa5042ed3d7f36b1a1d",
+      "source_data_offsets": [
+        1638431136,
+        1652586912
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "7cdbfcffd7305300362f99390920d8e55c00c7fac7ada8030a904d569ab3936b",
+      "gsq-caveling-step100_sha256": "1e606c425900c618a02e1b9a990f13d2e28e543a13798383115903c4820703b6"
+    },
+    {
+      "tensor": "blk.2.attn_gate.weight",
+      "source": "model.llm.layers.2.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "eab4668e67ce4dbd9d3cbc539af6efb9c7c82494215ffe450d292205217b3aa7",
+      "source_data_offsets": [
+        1619500704,
+        1633656480
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "d4decab1eadd4df9ed1d0edb6c726a959a587794501d87b0e57ffdb50a3c8e7e",
+      "gsq-caveling-step100_sha256": "d4decab1eadd4df9ed1d0edb6c726a959a587794501d87b0e57ffdb50a3c8e7e"
+    },
+    {
+      "tensor": "blk.2.attn_rel.weight",
+      "source": "model.llm.layers.2.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "3591375ccf8d9553b2b7a21fa4880da90f75414ee05103c247b9f7c8018b8eca",
+      "source_data_offsets": [
+        1666742688,
+        1668512160
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "07afd8b11d46c3f21f2c129353245ad27e274d0489a5f7cc3fdfc985a23d53cf",
+      "gsq-caveling-step100_sha256": "07afd8b11d46c3f21f2c129353245ad27e274d0489a5f7cc3fdfc985a23d53cf"
+    },
+    {
+      "tensor": "blk.2.attn_sink.weight",
+      "source": "model.llm.layers.2.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "12c46aa8a52667df4a361f38b956deac41b0881073efe4ab58bfe800c63ae6a4",
+      "source_data_offsets": [
+        1619390112,
+        1619500704
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "404a222796ed000dd9e284cfc6dc652d71b9ce0f4d7c67fc333f651d7887bb90",
+      "gsq-caveling-step100_sha256": "404a222796ed000dd9e284cfc6dc652d71b9ce0f4d7c67fc333f651d7887bb90"
+    },
+    {
+      "tensor": "blk.3.attn_q.weight",
+      "source": "model.llm.layers.3.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "2bfc597c990525f507b5975b9bb82bf059977ff96997eaa5b3ef1cd6ea8a06bd",
+      "source_data_offsets": [
+        1925273760,
+        1939429536
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "88b7617ad3cf45b80afc02bfe982a4c8fda2aafa882da38ecad765aff5e57497",
+      "gsq-caveling-step100_sha256": "99c81fbe71926d90185cf998893f9876c6bf80b4923acb143e1f5867061a2e2f"
+    },
+    {
+      "tensor": "blk.3.attn_k.weight",
+      "source": "model.llm.layers.3.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "d4da9d09f6a7af94b8e6a4a5dc1bc286cbdef01cacf57e2189ac67481036102d",
+      "source_data_offsets": [
+        1906399392,
+        1911117984
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "e2f2b11d4371eddba423821a8313ba5e122554957a26f4a942adf94a1afd3c70",
+      "gsq-caveling-step100_sha256": "b7fe01993d2929eb4df563b227d0cc180c602c7a6e91b63ee251f8920ab62dab"
+    },
+    {
+      "tensor": "blk.3.attn_v.weight",
+      "source": "model.llm.layers.3.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "800a79706e05641c7192ea4b0865bded73a94c16195c19a0b21f6834187d835a",
+      "source_data_offsets": [
+        1941199008,
+        1945917600
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "480f3fb549f8caa10e4ecabe92407cc689b30f2f9630988ef8005da759f0fac8",
+      "gsq-caveling-step100_sha256": "370dd48c4ce5bf2e4ad52f5d27bf328e7f692d317620e0fec19f15fab04bf3d8"
+    },
+    {
+      "tensor": "blk.3.attn_output.weight",
+      "source": "model.llm.layers.3.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "ca8c5cf7ef5d045c498bc3ea6248d16a52545c4cd876cbcc94c5e0972e9ca0b6",
+      "source_data_offsets": [
+        1911117984,
+        1925273760
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "991b55752826a69509b578d3ee41d74d45425f1f0ae3464bd514a8c5b424521f",
+      "gsq-caveling-step100_sha256": "7431ca2fd2b1a257a01d0c6f14b5e4a4b754320a0bc77fc811843fedfcd3b241"
+    },
+    {
+      "tensor": "blk.3.attn_gate.weight",
+      "source": "model.llm.layers.3.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "6b2e7bb8f9fb70c982326fbd0ff329666419199b0b8ecb091eb636b68412c3f8",
+      "source_data_offsets": [
+        1892187552,
+        1906343328
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "b4c64d24fa80b656d0b15d657c12621949c4bbc75c579b7ace934ded9069f04b",
+      "gsq-caveling-step100_sha256": "b4c64d24fa80b656d0b15d657c12621949c4bbc75c579b7ace934ded9069f04b"
+    },
+    {
+      "tensor": "blk.3.attn_rel.weight",
+      "source": "model.llm.layers.3.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "ee51e9df06cbce659dce4d57d1a5222345ac225dc04f040f26c5e87802bf4e1e",
+      "source_data_offsets": [
+        1939429536,
+        1941199008
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "b793eef13c910a9eedb5895234bae0cae5fe4d487a316d11ffa82f85983d407c",
+      "gsq-caveling-step100_sha256": "b793eef13c910a9eedb5895234bae0cae5fe4d487a316d11ffa82f85983d407c"
+    },
+    {
+      "tensor": "blk.3.attn_sink.weight",
+      "source": "model.llm.layers.3.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "cb74288a45135cb3fcc7c43b2d6bf5fdfe660c121581b6f07b89e884ee0d5add",
+      "source_data_offsets": [
+        1892076960,
+        1892187552
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "0a4399ae1bdeddefae9b623704ab1f13a241e0a2834a2638338c6a0e66251e07",
+      "gsq-caveling-step100_sha256": "0a4399ae1bdeddefae9b623704ab1f13a241e0a2834a2638338c6a0e66251e07"
+    },
+    {
+      "tensor": "blk.4.attn_q.weight",
+      "source": "model.llm.layers.4.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "023c9a038f270cd90c765a747a8b601f4fc9b43e2f0c17e57219514f694b3057",
+      "source_data_offsets": [
+        1979750304,
+        1993906080
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "4cd46658097cb33245502453fe532a1c05e72bab8629e63abdf9f993c02e0cfe",
+      "gsq-caveling-step100_sha256": "a597408aef995d94bc901f26c3e72dcac62548e33121caf6f9559629efb18aa9"
+    },
+    {
+      "tensor": "blk.4.attn_k.weight",
+      "source": "model.llm.layers.4.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "7d4ce41cde61f936fb3a5d56a5f3ee0e27afe3235cb49f2a7ec8868031626685",
+      "source_data_offsets": [
+        1960875936,
+        1965594528
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "4ee784eefb8d0b1990733d2c940f6de63f2a2f2aab01b1d3b5cccd1d61278728",
+      "gsq-caveling-step100_sha256": "8315d4f20966e362c503a015f453b8240ef8ebf76250d39e6945499699a28ae0"
+    },
+    {
+      "tensor": "blk.4.attn_v.weight",
+      "source": "model.llm.layers.4.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "ebf845b0a27ecf2c387ba16e176c0de6bc3ee7425b3f80828221186b489cf491",
+      "source_data_offsets": [
+        1995675552,
+        2000394144
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "4332fd35f84ccbd8a8fe65c9ea380a78239ed4eab75c97490928b009baf8af58",
+      "gsq-caveling-step100_sha256": "112e31059d6e4a7c5d78b80582979e5930f58e890c7baf0cc58412b348480106"
+    },
+    {
+      "tensor": "blk.4.attn_output.weight",
+      "source": "model.llm.layers.4.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "44476b6448eed1f06a609efe7c5b56dda877788d5e18e1275c7f64a857c771cc",
+      "source_data_offsets": [
+        1965594528,
+        1979750304
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "fa3cdba811d3b172fa6cfdb3e6c9cb29fa29ddde0d9ee346faade00da5e7575b",
+      "gsq-caveling-step100_sha256": "877221264c80a0fbe281a9b7691d8b995d37b3378e7c32067566a475bc50dd38"
+    },
+    {
+      "tensor": "blk.4.attn_gate.weight",
+      "source": "model.llm.layers.4.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "8c52403199399a773c3c98e03643e32ab084fe9f7512772ab69758b03b80bd91",
+      "source_data_offsets": [
+        1946664096,
+        1960819872
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "e75a569d073dcf1d368f03efd8b3197bedfb0e65af22c59c7b86721c7432d73d",
+      "gsq-caveling-step100_sha256": "e75a569d073dcf1d368f03efd8b3197bedfb0e65af22c59c7b86721c7432d73d"
+    },
+    {
+      "tensor": "blk.4.attn_rel.weight",
+      "source": "model.llm.layers.4.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "b0cf23c4c617ed6bd28eb9520d2ced6689967395cf9e15611189926e1bb280ec",
+      "source_data_offsets": [
+        1993906080,
+        1995675552
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "692767544e0982591098a52102749ab5da7655d1a790a4672dc0cdef6df4d568",
+      "gsq-caveling-step100_sha256": "692767544e0982591098a52102749ab5da7655d1a790a4672dc0cdef6df4d568"
+    },
+    {
+      "tensor": "blk.4.attn_sink.weight",
+      "source": "model.llm.layers.4.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "fccd72fd4cf01952f4e59fae6afcacb38886c305d7e3fc3e0a49072e5c269bf3",
+      "source_data_offsets": [
+        1946553504,
+        1946664096
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "a9712d7332e5ca4070855fc0f0bdb6184aa8f5763d13b8896a45766fec1110b2",
+      "gsq-caveling-step100_sha256": "a9712d7332e5ca4070855fc0f0bdb6184aa8f5763d13b8896a45766fec1110b2"
+    },
+    {
+      "tensor": "blk.5.attn_q.weight",
+      "source": "model.llm.layers.5.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "8f4483ae942356590681422732e9a504a1eb0c9b18cd55d7b39b9c00f0943514",
+      "source_data_offsets": [
+        2034521760,
+        2048677536
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "209a217072aad0caeada5791e80553015dd2d0b0a6241f1c398d6ea8ee074e78",
+      "gsq-caveling-step100_sha256": "26de5b94ee18c37a2c26193e7fb6492f7e96a722f0bc3d8056e2cdf6b8f128a9"
+    },
+    {
+      "tensor": "blk.5.attn_k.weight",
+      "source": "model.llm.layers.5.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "2d105a950a9ff54e0e4f9f0b58c475274ed058bc2f4b54c8cec871730526ce03",
+      "source_data_offsets": [
+        2015647392,
+        2020365984
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "27a83bdd46cb0202b27dcd2d05b5475f22f68ccdf10d31adec95904e4c9e3b2a",
+      "gsq-caveling-step100_sha256": "aa360de4badecffc382fe1e0f80838e086eab425c7e55b38c7d716f6e80f2784"
+    },
+    {
+      "tensor": "blk.5.attn_v.weight",
+      "source": "model.llm.layers.5.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "55fbd73ab0199c849cf7e735a5318c7bbbd56faf5bc763a13315c2a1cf4c40af",
+      "source_data_offsets": [
+        2050447008,
+        2055165600
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "44711c793ae9d9d972888ba99a946fae0941576db18a03dc4b14826198046361",
+      "gsq-caveling-step100_sha256": "410ca92d8272c01957c7cf4ccbf4a8331c9748722a6e469f52461faca37e976e"
+    },
+    {
+      "tensor": "blk.5.attn_output.weight",
+      "source": "model.llm.layers.5.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "dec40c9777857439202381338298b4723a767060dacc20c5e7b1412021503f7b",
+      "source_data_offsets": [
+        2020365984,
+        2034521760
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "3e9128b69eae1fba03cc3dbec02934b52222e929a17a5cbf5159bfd986870e35",
+      "gsq-caveling-step100_sha256": "8db9988928ef37c2a76c37f9bb3a15f6c80fcf5cc784c416f102e4e409012baf"
+    },
+    {
+      "tensor": "blk.5.attn_gate.weight",
+      "source": "model.llm.layers.5.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "c47a0a71f370e75b10c1c1aa2da3580d1e752ad82601fee4125e4b012fcce2b5",
+      "source_data_offsets": [
+        2001140640,
+        2015296416
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "3d45690f235361f0fff19a8646488c095e235f287fc670af46b365499d97075e",
+      "gsq-caveling-step100_sha256": "3d45690f235361f0fff19a8646488c095e235f287fc670af46b365499d97075e"
+    },
+    {
+      "tensor": "blk.5.attn_rel.weight",
+      "source": "model.llm.layers.5.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "910f029b2f1e8fae08e1ff57535990299aa0e2f1df806931b61c6c3d0103e42c",
+      "source_data_offsets": [
+        2048677536,
+        2050447008
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "de0d09e531415c94ef1ce89c43dd8a89eded12be63b028806c9f9014b5e01278",
+      "gsq-caveling-step100_sha256": "de0d09e531415c94ef1ce89c43dd8a89eded12be63b028806c9f9014b5e01278"
+    },
+    {
+      "tensor": "blk.5.attn_sink.weight",
+      "source": "model.llm.layers.5.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "2a3ede3669ebc14a7c162a29f11d3e79fc3a1b09cdb26ecbc90dc1effadc481f",
+      "source_data_offsets": [
+        2001030048,
+        2001140640
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "64e4964b5deab32fd05b4ee641670e18b5d2bd9f8642b20f179f26b569fd5af9",
+      "gsq-caveling-step100_sha256": "64e4964b5deab32fd05b4ee641670e18b5d2bd9f8642b20f179f26b569fd5af9"
+    },
+    {
+      "tensor": "blk.6.attn_q.weight",
+      "source": "model.llm.layers.6.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "ec2d6f49d8652ae19fa63b2156ab79556e72fe70a06df64b71e460cc41641a1c",
+      "source_data_offsets": [
+        2089007520,
+        2103163296
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "f7d5ab549f62a7f04b892825dc4f64f1b8d8e356f97abec6f9ab04e895e25a73",
+      "gsq-caveling-step100_sha256": "b4f530d87e9d067bb8bd4a012157e14d5d83f9ba5dc3db5773427ab934f08d4b"
+    },
+    {
+      "tensor": "blk.6.attn_k.weight",
+      "source": "model.llm.layers.6.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "a14ec686a48bed83747cf958c415abab9fe918d006e59a9fac796c4c49893d34",
+      "source_data_offsets": [
+        2070133152,
+        2074851744
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "5f9797ea62859ee9557ef266ac0523c9b947e42a6b02893fd3475a0210cd5903",
+      "gsq-caveling-step100_sha256": "5b79aa775e3491ace4744e4c86a2423146145bbc840ba4997c88a2cc88205f95"
+    },
+    {
+      "tensor": "blk.6.attn_v.weight",
+      "source": "model.llm.layers.6.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "dc216a19e3b72dc745b09499d23707582ff69c6673b1d4188f50cdbad229ee15",
+      "source_data_offsets": [
+        2104932768,
+        2109651360
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "f944e00b91828c5036311a74ecf037e768e880c9ce35f0e911277cce870cf4c7",
+      "gsq-caveling-step100_sha256": "dec048e2120071988f1d3b28af081dd8c3ec4b2deb8aae140d7e2819643eaf0b"
+    },
+    {
+      "tensor": "blk.6.attn_output.weight",
+      "source": "model.llm.layers.6.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "4c5e053935c1f81137e8665331e56e259bff2c37ba6affe22022009be5b989a7",
+      "source_data_offsets": [
+        2074851744,
+        2089007520
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "28a6af5080f5d83ee2a92ed3e5e3e56c76d96536e597a5e02e602b354d62d1ce",
+      "gsq-caveling-step100_sha256": "17246a44825e22238b21394d10617bb9a0235180f735ba7dea8738fda0ff2143"
+    },
+    {
+      "tensor": "blk.6.attn_gate.weight",
+      "source": "model.llm.layers.6.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "6e305d7cfc25633b896656eedbf61aa297e1c6c2c0de352b8b7683a40aa1217b",
+      "source_data_offsets": [
+        2055921312,
+        2070077088
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "e4c59f3c6278cc0d8e46d548a09ad61d7c1cc9361822ee9aaf51e1c97c796812",
+      "gsq-caveling-step100_sha256": "e4c59f3c6278cc0d8e46d548a09ad61d7c1cc9361822ee9aaf51e1c97c796812"
+    },
+    {
+      "tensor": "blk.6.attn_rel.weight",
+      "source": "model.llm.layers.6.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "3843ef68a9b33026874fe09c29bfc18becd61b119ebaf61a50cdabbd6144bf3e",
+      "source_data_offsets": [
+        2103163296,
+        2104932768
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "2b8a8a49cf4a3f191a633b02334e62c98b33926e87fd187dca9467b5914f229e",
+      "gsq-caveling-step100_sha256": "2b8a8a49cf4a3f191a633b02334e62c98b33926e87fd187dca9467b5914f229e"
+    },
+    {
+      "tensor": "blk.6.attn_sink.weight",
+      "source": "model.llm.layers.6.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "3bbcfede58d33db18fb86a977ed1010511d7fb4bdf846c98517610bab370ef8f",
+      "source_data_offsets": [
+        2055810720,
+        2055921312
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "97ac1bb6f9637805da461bfbd568208fc8217ff1d308f7a723c4c11f455468cc",
+      "gsq-caveling-step100_sha256": "97ac1bb6f9637805da461bfbd568208fc8217ff1d308f7a723c4c11f455468cc"
+    },
+    {
+      "tensor": "blk.7.attn_q.weight",
+      "source": "model.llm.layers.7.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "b86ca2cccedbd56886224c1b9c900289ab69e11a3e348937122d974060301744",
+      "source_data_offsets": [
+        2148202656,
+        2162358432
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "b406ee8707cc5ecbdc14e91411638d4bce43e8ac33aa31c6abb05e7acedecee4",
+      "gsq-caveling-step100_sha256": "6fd199a336142ffe9105169016b812e60f497ebd8b1c8a75ee01bd40a64cb3b5"
+    },
+    {
+      "tensor": "blk.7.attn_k.weight",
+      "source": "model.llm.layers.7.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "9df574dbb4f2abd67ff40d43fe0e6b6cc9a0c3fdc3fdd17d00953d2e6e253b17",
+      "source_data_offsets": [
+        2129328288,
+        2134046880
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "b488ef06476ee7844abb712372df61d2654ff4ddaa0965ec6733de76d4cc425a",
+      "gsq-caveling-step100_sha256": "661931c361edead4e4d3b4d3fe8e9b94b59f68d62bbe4d638fa8064fc7fe4b4e"
+    },
+    {
+      "tensor": "blk.7.attn_v.weight",
+      "source": "model.llm.layers.7.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "af84f46c2939014bcbe138f75a18253c18306a96a27dd89b45cf7e272ea27c0a",
+      "source_data_offsets": [
+        2164127904,
+        2168846496
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "47f691c40d92ee6b74516e468eb092382482451f5f30365ad246104a13702914",
+      "gsq-caveling-step100_sha256": "e75cfcd5d45701cdaf57b164a9459b555114da5772942ca19280dc5783cd2b88"
+    },
+    {
+      "tensor": "blk.7.attn_output.weight",
+      "source": "model.llm.layers.7.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "9270c14833547c7b0d67eea7ed445d54f6faa8a5b6a52d0449520aeb7a3c34f5",
+      "source_data_offsets": [
+        2134046880,
+        2148202656
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "70705e388eabc95129a893460dafd668764138bfff474880f9b011c7e4ebc7d0",
+      "gsq-caveling-step100_sha256": "ed3390d44b1d0f86413427c119bb23896fdcd0bf1518c44af5916ad2b5f61a88"
+    },
+    {
+      "tensor": "blk.7.attn_gate.weight",
+      "source": "model.llm.layers.7.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "54b4786651be53ab87e969a34bbbc0b8086e3b75a205f90cdcb25f081bad8a47",
+      "source_data_offsets": [
+        2115116448,
+        2129272224
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "eb5463a6918e2139636249ab2bb292cc8fcd2f44addebba51b43263a117173a9",
+      "gsq-caveling-step100_sha256": "eb5463a6918e2139636249ab2bb292cc8fcd2f44addebba51b43263a117173a9"
+    },
+    {
+      "tensor": "blk.7.attn_rel.weight",
+      "source": "model.llm.layers.7.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "e69e46e0c2d79e3c095b793ca280ecafa46ef249e7072f2d295a1ee83f7fd27d",
+      "source_data_offsets": [
+        2162358432,
+        2164127904
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "ac804cee00822ed82d0ed3561008ad92e7f4860642f64a58274023a927f882c2",
+      "gsq-caveling-step100_sha256": "ac804cee00822ed82d0ed3561008ad92e7f4860642f64a58274023a927f882c2"
+    },
+    {
+      "tensor": "blk.7.attn_sink.weight",
+      "source": "model.llm.layers.7.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "c0baf7c846ad70c0e50cd71d844625474b046195ac19166b3c3c0b5837266b37",
+      "source_data_offsets": [
+        2115005856,
+        2115116448
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "db27f9771c71f0f3226f4eee117c9448f27131ac154850dfc4b985f11edbdf73",
+      "gsq-caveling-step100_sha256": "db27f9771c71f0f3226f4eee117c9448f27131ac154850dfc4b985f11edbdf73"
+    },
+    {
+      "tensor": "blk.8.attn_q.weight",
+      "source": "model.llm.layers.8.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "8a7539131e7cd958889b9789f176e641cfd719a18c3ad38418511fb9d8c440fb",
+      "source_data_offsets": [
+        2207397792,
+        2221553568
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "68544d17317a40bb0f56a500746dc1339081a70816c19764cf9f68f2248eeee0",
+      "gsq-caveling-step100_sha256": "e928ccc21c9658ad0d1348891d29a9bba2fd95208882cbab43721d854351e44a"
+    },
+    {
+      "tensor": "blk.8.attn_k.weight",
+      "source": "model.llm.layers.8.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "4a86b461e6fdd63d2b9277351fd33a80b4f2a6da98899053c649f9a91ab2f65a",
+      "source_data_offsets": [
+        2188523424,
+        2193242016
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "de2bdb4b6db8d3aa7843b4483383bc2c29c29bfb2bc052e6ca2a2176e51c779d",
+      "gsq-caveling-step100_sha256": "af65a27817b7dab0c833105701aaecf9e4a597085f8e027541037a77ba386b7c"
+    },
+    {
+      "tensor": "blk.8.attn_v.weight",
+      "source": "model.llm.layers.8.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "56683453e00fefe13c2e25338107fdf6becccc282c527756c2c32d4f721e8eb3",
+      "source_data_offsets": [
+        2223323040,
+        2228041632
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "d1026a6315e4ae04a0ff92595deebcbe7c0517f01f429747418dc4df9a59d4d7",
+      "gsq-caveling-step100_sha256": "cd95584a5c5498763fe5fc26fc7c6528cea11533a67736317650268ab4b7a389"
+    },
+    {
+      "tensor": "blk.8.attn_output.weight",
+      "source": "model.llm.layers.8.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "7390473cd497ef31df350a4129a1eacf4604f1f5f4ef25484347e834dc568585",
+      "source_data_offsets": [
+        2193242016,
+        2207397792
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "13b2188de9235300438e1d13b251a30e8fe7d944dc9ccec85298c1d973bd917d",
+      "gsq-caveling-step100_sha256": "054973e7ea1d6e0636689c5f12a4d3f755315d87e1d9b6b6696dc4e29194c63e"
+    },
+    {
+      "tensor": "blk.8.attn_gate.weight",
+      "source": "model.llm.layers.8.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "8899515114d779bf940cebfb1d7399eb29dfc845205e80ea6669a155d9f75300",
+      "source_data_offsets": [
+        2174311584,
+        2188467360
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "32292f7d2b62f4b1abe1b7c13a28f832ef7692bc98cb5dac68572ff5db887b6b",
+      "gsq-caveling-step100_sha256": "32292f7d2b62f4b1abe1b7c13a28f832ef7692bc98cb5dac68572ff5db887b6b"
+    },
+    {
+      "tensor": "blk.8.attn_rel.weight",
+      "source": "model.llm.layers.8.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "dd31688b42576b65b5bba84b4e12d0c4d376087e12c2fcd160717ba09af931f8",
+      "source_data_offsets": [
+        2221553568,
+        2223323040
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "5faf8b709b4e7cc8c14ecb610842807e9d6ca10eb77c78583ddc12e2805e0b8c",
+      "gsq-caveling-step100_sha256": "5faf8b709b4e7cc8c14ecb610842807e9d6ca10eb77c78583ddc12e2805e0b8c"
+    },
+    {
+      "tensor": "blk.8.attn_sink.weight",
+      "source": "model.llm.layers.8.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "67ef8238efcff1c68da7d3b71290a73dffb452f3eb4f024d9a6725b6e485fcd8",
+      "source_data_offsets": [
+        2174200992,
+        2174311584
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "56aca3f20af4e75d8af0d7fc5e8a4857b263e2c14464f0304047cfef1730b3f0",
+      "gsq-caveling-step100_sha256": "56aca3f20af4e75d8af0d7fc5e8a4857b263e2c14464f0304047cfef1730b3f0"
+    },
+    {
+      "tensor": "blk.9.attn_q.weight",
+      "source": "model.llm.layers.9.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "d39bd4f4f0f9aa626d4fdfb71c3cf03bcbd824ff994838c04176a11a8ec45458",
+      "source_data_offsets": [
+        2266592928,
+        2280748704
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "c4fec3170951843bbe6a8f3b4d61fd0945e17e4c8557a8325f4f7de75b129403",
+      "gsq-caveling-step100_sha256": "af6cb724a2cef7138ecb552bdeab5f6ba4cbabacc699a8970e0622ed9aa0d278"
+    },
+    {
+      "tensor": "blk.9.attn_k.weight",
+      "source": "model.llm.layers.9.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "eab27a0cc20973ec173b73a4bf9af87ae1b5e2d08d45fbc4a4caee3ce4282e4d",
+      "source_data_offsets": [
+        2247718560,
+        2252437152
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "876bb5e9f044f9c254b2e951409416141ca8b1a364439299e38396512dacd0d9",
+      "gsq-caveling-step100_sha256": "48c6b22c7349d1ad13e5936589346deefe0e4e9040690c3ed66ff7191a97ff49"
+    },
+    {
+      "tensor": "blk.9.attn_v.weight",
+      "source": "model.llm.layers.9.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "31d91c0b4ea1738269d6fdd810536615fe9a6922cb5e4f95bdff6ddbcbb5cb5e",
+      "source_data_offsets": [
+        2282518176,
+        2287236768
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "2255633abf88d85246505f6be41516be79517b09e4348dd35abd9fbc0f0203ef",
+      "gsq-caveling-step100_sha256": "c30c15ccb4ff9ef9dd1f0b111dd92b5ad43a27dfa8d786a5badb1c723dd4dfb3"
+    },
+    {
+      "tensor": "blk.9.attn_output.weight",
+      "source": "model.llm.layers.9.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "b5b84b3b3e4569c7d0b93328b7c179b5b05765efe5b63051ac2d38283973145d",
+      "source_data_offsets": [
+        2252437152,
+        2266592928
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "58f688b021db11686aa9a5d2148a8d1d8471a5219bb6a41ca72ff0b12b166122",
+      "gsq-caveling-step100_sha256": "648463e21349825726f9abd00dad51b3be3a82ffa798645438f819d9a7a12fa9"
+    },
+    {
+      "tensor": "blk.9.attn_gate.weight",
+      "source": "model.llm.layers.9.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "c637b35b826ba3dcf94b33e1dd5b5b5eb8d023168f9e5df4cb0e640b91497fda",
+      "source_data_offsets": [
+        2233506720,
+        2247662496
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "685660aeab457e01720c12b424b418619a12d2ab90c9b803240f7ac785bb0d1c",
+      "gsq-caveling-step100_sha256": "685660aeab457e01720c12b424b418619a12d2ab90c9b803240f7ac785bb0d1c"
+    },
+    {
+      "tensor": "blk.9.attn_rel.weight",
+      "source": "model.llm.layers.9.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "a01d0da243b4105a30eac3d823715ff6069b94dce9dd636285c5668539b2c970",
+      "source_data_offsets": [
+        2280748704,
+        2282518176
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "1e8dec42b81ce349603fa07562073812997cbb4984c8799b2c01b22ca903d518",
+      "gsq-caveling-step100_sha256": "1e8dec42b81ce349603fa07562073812997cbb4984c8799b2c01b22ca903d518"
+    },
+    {
+      "tensor": "blk.9.attn_sink.weight",
+      "source": "model.llm.layers.9.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "4a0453395bb09150a2f4213cb4d07d7dc4718997df35e3ca649cfd69dc45fd4d",
+      "source_data_offsets": [
+        2233396128,
+        2233506720
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "c0de9cc8adbb7b0b9c263e68db97dd0c829f087ed8508d4ede2d6445e0f5d43e",
+      "gsq-caveling-step100_sha256": "c0de9cc8adbb7b0b9c263e68db97dd0c829f087ed8508d4ede2d6445e0f5d43e"
+    },
+    {
+      "tensor": "blk.10.attn_q.weight",
+      "source": "model.llm.layers.10.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "122f181d21947880bd8e1bf54213ed12d3384a640c9809d67f534227f70b70d3",
+      "source_data_offsets": [
+        1069464480,
+        1083620256
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "d943d6d2b65d75f68291ddbcc3650a6490feb99c71a68cfd6a81b434da477002",
+      "gsq-caveling-step100_sha256": "b033854798924abed83e51145a8afb53cc2896f35f80e9401241c6d3014b7ef8"
+    },
+    {
+      "tensor": "blk.10.attn_k.weight",
+      "source": "model.llm.layers.10.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "dc92ecd283d7b4011fa9373e95e747cb98ca29eb23eb6b277490f5d2ac0c7e7e",
+      "source_data_offsets": [
+        1050590112,
+        1055308704
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "483b62a1f2faacf8a9351400953c3a57bad59aa0ba479e05c72521ce9c692d30",
+      "gsq-caveling-step100_sha256": "253944a3e22763ff02f168ca3b008f50e3a3cfbdcae979e6ae7fba4ca394a21b"
+    },
+    {
+      "tensor": "blk.10.attn_v.weight",
+      "source": "model.llm.layers.10.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "d0d73d57bdc9e21d7ca1b1826e8bf04a66373e47b370fd7708ae58017040f656",
+      "source_data_offsets": [
+        1085389728,
+        1090108320
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "a56960f2cfed1b6afec6bf79a7b014944c3fd9763964443c35a5763eef8127e4",
+      "gsq-caveling-step100_sha256": "6852e5a97ba9bb2393fd3d8b40ed4dad25d3dc193da36a5ebfb45eb414d7a6d4"
+    },
+    {
+      "tensor": "blk.10.attn_output.weight",
+      "source": "model.llm.layers.10.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "e37eb6941e95b11b0b2053c0bf90e9c424b1984856b1e6e93da5834711b51c45",
+      "source_data_offsets": [
+        1055308704,
+        1069464480
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "b81d4f163d9e34bf7148659ae37a51566734efc159544c92ac84575a11d060f5",
+      "gsq-caveling-step100_sha256": "1745a1606ed66c2611532e7dbd444d10441257510c2493313487ed021cb94c25"
+    },
+    {
+      "tensor": "blk.10.attn_gate.weight",
+      "source": "model.llm.layers.10.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "3e10aacbb4d41458e09758764f5fd85b95092eeb4a122268582b67d2ee57d3af",
+      "source_data_offsets": [
+        1036378272,
+        1050534048
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "d3a7c90beb77b1cdfb753580ddc5c9fced07d2b4fe1d01289c901e0f697a25b3",
+      "gsq-caveling-step100_sha256": "d3a7c90beb77b1cdfb753580ddc5c9fced07d2b4fe1d01289c901e0f697a25b3"
+    },
+    {
+      "tensor": "blk.10.attn_rel.weight",
+      "source": "model.llm.layers.10.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "363f043a5f6f766803fc9b8f23ec17e9158a89b33c48222aac06842e25550a94",
+      "source_data_offsets": [
+        1083620256,
+        1085389728
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "0122cf9c9a3fdddbb7d15fd206b22c0212889b4f7ec93a4264991765c0446918",
+      "gsq-caveling-step100_sha256": "0122cf9c9a3fdddbb7d15fd206b22c0212889b4f7ec93a4264991765c0446918"
+    },
+    {
+      "tensor": "blk.10.attn_sink.weight",
+      "source": "model.llm.layers.10.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "a731ab5538ab6e98a049010f64694083ff04cc1e6093738f033f42a846e61b33",
+      "source_data_offsets": [
+        1036267680,
+        1036378272
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "4fc764a6d0b6eb63438bcfbce0ddb20a71f939657b56d8f4da3c785ad6164db6",
+      "gsq-caveling-step100_sha256": "4fc764a6d0b6eb63438bcfbce0ddb20a71f939657b56d8f4da3c785ad6164db6"
+    },
+    {
+      "tensor": "blk.11.attn_q.weight",
+      "source": "model.llm.layers.11.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "eb057780ee84bd25cd727dc3bcd55629d79f3de4d86eb52dd26055fe03f4e4f3",
+      "source_data_offsets": [
+        1128954528,
+        1143110304
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "ae02a552162525de0ce9c4b6608a5cd4241271a041be9ce8d74dee00467cbecd",
+      "gsq-caveling-step100_sha256": "7b85b9c7f2f8390196f52ae5adb5eb56d9c86bce2f522ec83d8e8542af3cd3e6"
+    },
+    {
+      "tensor": "blk.11.attn_k.weight",
+      "source": "model.llm.layers.11.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "037a6d6351a372a1c12eb6bf5b2328905f253659ab1900e6d24de190f666c06c",
+      "source_data_offsets": [
+        1110080160,
+        1114798752
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "f116e0f7dc6df4565846c7efbe7b2167f7d95117f1cbb3fb4452e55713eee7b0",
+      "gsq-caveling-step100_sha256": "0d6968796d06ae51e60adf045cc064bd0b1b960b6bf433deaa2203f09f1c55b4"
+    },
+    {
+      "tensor": "blk.11.attn_v.weight",
+      "source": "model.llm.layers.11.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "165a22e316bbda8c36401d6311d386de512e26728f945a2f9d69ce76fd78f221",
+      "source_data_offsets": [
+        1144879776,
+        1149598368
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "5deba34285ba466572602a483b87f8bfb865ee58552ea17b7b0ec6d15e7d6d31",
+      "gsq-caveling-step100_sha256": "a5c1ad0bad502cc882ce82de9e1385d724260ac467c87a191a09191b7f96180f"
+    },
+    {
+      "tensor": "blk.11.attn_output.weight",
+      "source": "model.llm.layers.11.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "740320758296581f62eefd27b267fd7df4318af08f39c23d47182c2374032509",
+      "source_data_offsets": [
+        1114798752,
+        1128954528
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "6a25230e3ea592ca0b0f43d4e75ea8926a8989910c6557b8a2005201abc25045",
+      "gsq-caveling-step100_sha256": "ff80e8415d690ce3d8f70e1373d8805653ac61903ee08e35020d0a9564969183"
+    },
+    {
+      "tensor": "blk.11.attn_gate.weight",
+      "source": "model.llm.layers.11.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "8b23152ff2e245cb9bd504c8428b130b95c367d559da3d965deaba37b8e5cfeb",
+      "source_data_offsets": [
+        1095573408,
+        1109729184
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "877d2ae2e6572d5753a0e4513f740b3f99538c2354d33a0ee8a21899f3b994e7",
+      "gsq-caveling-step100_sha256": "877d2ae2e6572d5753a0e4513f740b3f99538c2354d33a0ee8a21899f3b994e7"
+    },
+    {
+      "tensor": "blk.11.attn_rel.weight",
+      "source": "model.llm.layers.11.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "90ca8c9340f5cd0f9641f1ae7265fe9846477e0060133a3546a138d1bf338c8f",
+      "source_data_offsets": [
+        1143110304,
+        1144879776
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "13bc0d34f62cfe722f29249f5bd0d5c6d20b38e65f62f3e2d01bc82aaea53f2a",
+      "gsq-caveling-step100_sha256": "13bc0d34f62cfe722f29249f5bd0d5c6d20b38e65f62f3e2d01bc82aaea53f2a"
+    },
+    {
+      "tensor": "blk.11.attn_sink.weight",
+      "source": "model.llm.layers.11.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "a6a0b1af7a84c7fb7b98c045789feee7c9e774e7b1540322169c6d11f328e53d",
+      "source_data_offsets": [
+        1095462816,
+        1095573408
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "cf89a1ca9de7afce6794043772881b27dff46e2f79df10a3be148f8f1263675f",
+      "gsq-caveling-step100_sha256": "cf89a1ca9de7afce6794043772881b27dff46e2f79df10a3be148f8f1263675f"
+    },
+    {
+      "tensor": "blk.12.attn_q.weight",
+      "source": "model.llm.layers.12.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "cca8a8078509e946466bf836a0bbf8f727eeb956bdd61c76b31ecf8030a422ea",
+      "source_data_offsets": [
+        1188158880,
+        1202314656
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "15cc075d37676b34c1eb5d60a0f6ac1ebbc9d5005a6e04457c7bdbc19a1289f0",
+      "gsq-caveling-step100_sha256": "70cabd4b5609fd0f6e2905fe828835c856e369c1f1458e3da67d77b7145b6bae"
+    },
+    {
+      "tensor": "blk.12.attn_k.weight",
+      "source": "model.llm.layers.12.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "0652583d73ea954394bc4cd9e0e7791ee7b4d75b64ae19e073323ce25ba7018f",
+      "source_data_offsets": [
+        1169284512,
+        1174003104
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "d7e03401c0c4e4225d40bfb0bc7bd3f3683aea5b9935ea366eb44fcc7db91465",
+      "gsq-caveling-step100_sha256": "6243a56dce2c1a0815943c96fc5d19f8145dab514f80d6598403f34849823886"
+    },
+    {
+      "tensor": "blk.12.attn_v.weight",
+      "source": "model.llm.layers.12.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "aae4fdf633bf984cc4230fc31111fa6b8c293f1ef478bcb5701a81abdac4758e",
+      "source_data_offsets": [
+        1204084128,
+        1208802720
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "15e51a9f5adf3c546b4474bfe4527b4b3651adf958a39834a33e1d6ca1318427",
+      "gsq-caveling-step100_sha256": "b6ced87a540de62c9208f5d905a7791137ddf1da142ae82a8bff0053bcbb0f7c"
+    },
+    {
+      "tensor": "blk.12.attn_output.weight",
+      "source": "model.llm.layers.12.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "595bc257e685f676e7e0daa04593d2a982c60df7420e70708ddea4f7172f8855",
+      "source_data_offsets": [
+        1174003104,
+        1188158880
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "cee7d8188ea426be0770564afd56a85f891a8f38f234875a1b60ac77c13462d1",
+      "gsq-caveling-step100_sha256": "1d6c00d21b8946bef976993734a1b4e06c2122982dcc112d361bd4f8cabed579"
+    },
+    {
+      "tensor": "blk.12.attn_gate.weight",
+      "source": "model.llm.layers.12.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "d59168beb3932147a031ed1a7c7d6f0505e4be6d42e1d854b39ffbb41604863d",
+      "source_data_offsets": [
+        1155072672,
+        1169228448
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "b2faf8603d4f0dc7455eda297057a4483cfa2d43ae275aa701f804612e92c5bc",
+      "gsq-caveling-step100_sha256": "b2faf8603d4f0dc7455eda297057a4483cfa2d43ae275aa701f804612e92c5bc"
+    },
+    {
+      "tensor": "blk.12.attn_rel.weight",
+      "source": "model.llm.layers.12.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "d69b04e7ae3efd1dfd94b1721fe282941c0fd9b436b364efa5045c52c6a411aa",
+      "source_data_offsets": [
+        1202314656,
+        1204084128
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "6389e1bbf81330b951caf82edfe03244dbbde625addb8103cd68f371b047fd0a",
+      "gsq-caveling-step100_sha256": "6389e1bbf81330b951caf82edfe03244dbbde625addb8103cd68f371b047fd0a"
+    },
+    {
+      "tensor": "blk.12.attn_sink.weight",
+      "source": "model.llm.layers.12.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "7e713cf7d00ae4740a5d3788306683c3874ba1c1c2058dac6c48c5f6dc263ba6",
+      "source_data_offsets": [
+        1154962080,
+        1155072672
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "9e4c9a20d01ee204059921e2019e4aba8c9e284986599a444a8a20ecf1a69c92",
+      "gsq-caveling-step100_sha256": "9e4c9a20d01ee204059921e2019e4aba8c9e284986599a444a8a20ecf1a69c92"
+    },
+    {
+      "tensor": "blk.13.attn_q.weight",
+      "source": "model.llm.layers.13.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "eeeaf8044622f6ed57e803cc1d241c68165edcbfc443074f8e922e082d2ebbd1",
+      "source_data_offsets": [
+        1247354016,
+        1261509792
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "5c9a9324624606a2b5b04db19e8b0586dee34f034c0ed80e4e768d0d3a3142af",
+      "gsq-caveling-step100_sha256": "27435004fa8f2ab74739d043a8258eb69bd751c19d7bff24e1c5f69280bec236"
+    },
+    {
+      "tensor": "blk.13.attn_k.weight",
+      "source": "model.llm.layers.13.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "61a0ed9b1c84e26f063f2aeaecd8f8f912d5c8ddffd5c4487308a13be7994946",
+      "source_data_offsets": [
+        1228479648,
+        1233198240
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "60f4cd09482939c3867f336898641a5cbc217d749bd68e2b77cbcdcdae6852ca",
+      "gsq-caveling-step100_sha256": "4001207cf66fac536eea6853f7d5d52365999c2c0153c2843677211e57063902"
+    },
+    {
+      "tensor": "blk.13.attn_v.weight",
+      "source": "model.llm.layers.13.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "cb4e75cd10f95daa820ac6c16f7daa85d4f63876f025aa44ee503f05f0b60074",
+      "source_data_offsets": [
+        1263279264,
+        1267997856
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "3b7ce080f1ac807d8368e94e4413db0c9cc5629d38b64bb04bfd6a2331d96e99",
+      "gsq-caveling-step100_sha256": "b7a61e6de265d356524f61eb06aff886c4f4adfad28b0af79c00cff7b9f2d350"
+    },
+    {
+      "tensor": "blk.13.attn_output.weight",
+      "source": "model.llm.layers.13.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "7c4dfeb58b219d15320415ccb1cba0ca8a32c6a63429a2cea0f4fe345baf9592",
+      "source_data_offsets": [
+        1233198240,
+        1247354016
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "6a6e59f3299352b287703cb288068f447704b1b83a28fc0429e3c6502f758d68",
+      "gsq-caveling-step100_sha256": "5e6d02beccba2402376e25a05e6761649810a8fbcc81e61674183460eeec4850"
+    },
+    {
+      "tensor": "blk.13.attn_gate.weight",
+      "source": "model.llm.layers.13.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "d0063a164815c53bb89f7fd5f68d4f66546cefabcc381b2f2292999fde9b0390",
+      "source_data_offsets": [
+        1214267808,
+        1228423584
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "7705216f657fbdfa7c50d54d88b660e452c2580a5bcf5b52c5ce900ab54692f6",
+      "gsq-caveling-step100_sha256": "7705216f657fbdfa7c50d54d88b660e452c2580a5bcf5b52c5ce900ab54692f6"
+    },
+    {
+      "tensor": "blk.13.attn_rel.weight",
+      "source": "model.llm.layers.13.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "256c7324bf78421c74d6db169d4837a09ec429c4fe46fbe2ac2f6203cce8740c",
+      "source_data_offsets": [
+        1261509792,
+        1263279264
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "02623f6fe6860c7c5be3412edf67c9969811e35dbe9126bf6e7dd978d2342232",
+      "gsq-caveling-step100_sha256": "02623f6fe6860c7c5be3412edf67c9969811e35dbe9126bf6e7dd978d2342232"
+    },
+    {
+      "tensor": "blk.13.attn_sink.weight",
+      "source": "model.llm.layers.13.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "967b5bcd593ff29ff9029621ab9de82b98d1750c79414c9402e6343f510dba43",
+      "source_data_offsets": [
+        1214157216,
+        1214267808
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "603cd6660ad795aac03f537af4f802f60eff8887229924fba53c2483106c13d3",
+      "gsq-caveling-step100_sha256": "603cd6660ad795aac03f537af4f802f60eff8887229924fba53c2483106c13d3"
+    },
+    {
+      "tensor": "blk.14.attn_q.weight",
+      "source": "model.llm.layers.14.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "f63d161998a96ddea549e7394f683324668c881f83a239872c635eb86025f95e",
+      "source_data_offsets": [
+        1306549152,
+        1320704928
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "d9812dbf4bcdf14e6867d88a8502641037f7b1c0eba1c4a2cfa04e318a67577e",
+      "gsq-caveling-step100_sha256": "91897f4145b279fec23a8a88dad8bf5f11ba460d5b4ccfa48cc4f3bdaaa8f2b0"
+    },
+    {
+      "tensor": "blk.14.attn_k.weight",
+      "source": "model.llm.layers.14.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "7bc03da20c9bcfc513dc42f4ae1c61207d389b9f4945394604da7c539fe9bab5",
+      "source_data_offsets": [
+        1287674784,
+        1292393376
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "969ad51b54d7c826fc91a765c299433771734c004bfd1d3d4ba90e2fc0cc1521",
+      "gsq-caveling-step100_sha256": "210c3df42871f2a9bf671954052284b02b7ac367df704356f10bac859833ddaa"
+    },
+    {
+      "tensor": "blk.14.attn_v.weight",
+      "source": "model.llm.layers.14.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "850fe203130f3a6be9b58a8e3abb3e7498896d9f4ccbd7f08c2fce0366f1584f",
+      "source_data_offsets": [
+        1322474400,
+        1327192992
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "12cbc1a87bdd23a4de77669aee8975724e1515e2d8d3d562872be211a89cae76",
+      "gsq-caveling-step100_sha256": "b60d869c872c297d7b30de32e5c895a002c93d4673271a67094282006c0ad9ab"
+    },
+    {
+      "tensor": "blk.14.attn_output.weight",
+      "source": "model.llm.layers.14.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "c2803191b8eefc825b2acf3f424cbf9cf87b379a003b1951ad2180cda0b201df",
+      "source_data_offsets": [
+        1292393376,
+        1306549152
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "eb7da504c1c2eac601f65e3064bc22fbb6c5692899f26698bcbfcc6101e21c6a",
+      "gsq-caveling-step100_sha256": "1b567b1c1dcc008d8502a04e94a7f56567a46377296141cb2ef1384f580b09de"
+    },
+    {
+      "tensor": "blk.14.attn_gate.weight",
+      "source": "model.llm.layers.14.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "8f32fe65e60937a17ef502504e2b514f619d046b99f653e3b7a153c84ce50a4c",
+      "source_data_offsets": [
+        1273462944,
+        1287618720
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "adf2402a20b9dccdfd9f7ffbcfae00917791f2796896eb9e18b7800a457b831f",
+      "gsq-caveling-step100_sha256": "adf2402a20b9dccdfd9f7ffbcfae00917791f2796896eb9e18b7800a457b831f"
+    },
+    {
+      "tensor": "blk.14.attn_rel.weight",
+      "source": "model.llm.layers.14.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "751e51bb58869ed8b4108b7986ccd03f47d29a3072b3e0b47668f305b5ce63ed",
+      "source_data_offsets": [
+        1320704928,
+        1322474400
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "3005b7d1f576969079b516496a9f33b8af74897598c7741a21bbd0d529f19376",
+      "gsq-caveling-step100_sha256": "3005b7d1f576969079b516496a9f33b8af74897598c7741a21bbd0d529f19376"
+    },
+    {
+      "tensor": "blk.14.attn_sink.weight",
+      "source": "model.llm.layers.14.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "6a69fcfb11a088b4656a99b24136ef6de4ce88342f095143c4e10470691878e4",
+      "source_data_offsets": [
+        1273352352,
+        1273462944
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "42f73dd8cfde0be8958233564c056b3c43db680509095daa80ab6e27fdf2b1ea",
+      "gsq-caveling-step100_sha256": "42f73dd8cfde0be8958233564c056b3c43db680509095daa80ab6e27fdf2b1ea"
+    },
+    {
+      "tensor": "blk.15.attn_q.weight",
+      "source": "model.llm.layers.15.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "0a58fb9c8925c84552c58b3be46994053d8817e35e7c0e70b9c876dd9d1da9d6",
+      "source_data_offsets": [
+        1365744288,
+        1379900064
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "c982be3488b32a8c2a20e4b9607ee242daf7259f235158a61218cbe076593491",
+      "gsq-caveling-step100_sha256": "a1ca3dad19ddeba0931565684777c99dafd9c2cdf6074e245579461926dcd1d2"
+    },
+    {
+      "tensor": "blk.15.attn_k.weight",
+      "source": "model.llm.layers.15.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "a703f067cc320d550d4a6f36c330f2a36462f939e9aaffb72c2f86703500e2c7",
+      "source_data_offsets": [
+        1346869920,
+        1351588512
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "434047b4fd0a8bc6182eda1ea7da82fb102a90cf5337e791a6055fc615777f15",
+      "gsq-caveling-step100_sha256": "3eca7eeac09107ea58097e57bb15b384dfa2fbb6f43f74bae570f7417e4086b8"
+    },
+    {
+      "tensor": "blk.15.attn_v.weight",
+      "source": "model.llm.layers.15.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "65bfee550ca4c9460f4d8251bbea9e27bb6ebe20e11a5f77f6a85e0026556115",
+      "source_data_offsets": [
+        1381669536,
+        1386388128
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "e5a9071e6b9d2b3219274a44bc576290fddfce9ee47f97c114d080942e7496cb",
+      "gsq-caveling-step100_sha256": "63bde038559a812ab612dd4845de34afb72f58ab7ad4ddd98517aefc9d566a28"
+    },
+    {
+      "tensor": "blk.15.attn_output.weight",
+      "source": "model.llm.layers.15.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "3e3c1b025b97d62e2818bcbb8b1a6039baa4308552ac59dfe22cb3ec43009de6",
+      "source_data_offsets": [
+        1351588512,
+        1365744288
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "0c37253a6b6324e6e6672fa2f918be2093312a5d4d02bf9dc6f63978244041bd",
+      "gsq-caveling-step100_sha256": "53d9f9b5244ff3e42e19313b5459f1676e20d0e288c629bc4df795766a5a322f"
+    },
+    {
+      "tensor": "blk.15.attn_gate.weight",
+      "source": "model.llm.layers.15.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "415dcb76c425e3fd69814eebcc76ca09bfb88cd77ae71eaba4fdeeef51795a42",
+      "source_data_offsets": [
+        1332658080,
+        1346813856
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "51d7821154ce5a94a11700a9d4ac4638bfb8ec89a831d23e53d15821651617e5",
+      "gsq-caveling-step100_sha256": "51d7821154ce5a94a11700a9d4ac4638bfb8ec89a831d23e53d15821651617e5"
+    },
+    {
+      "tensor": "blk.15.attn_rel.weight",
+      "source": "model.llm.layers.15.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "9bb3c037be5ac85396b4dacb5202114b60258ba90b502fbccf7691d5777fc33c",
+      "source_data_offsets": [
+        1379900064,
+        1381669536
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "04b97185ad862331e54800cd377054c26bcc4a2ccabd1512302be3291232b518",
+      "gsq-caveling-step100_sha256": "04b97185ad862331e54800cd377054c26bcc4a2ccabd1512302be3291232b518"
+    },
+    {
+      "tensor": "blk.15.attn_sink.weight",
+      "source": "model.llm.layers.15.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "0dfb09feda833fa05daad272b609d79b149b3c32fe32c5d9c1937d12d4ace825",
+      "source_data_offsets": [
+        1332547488,
+        1332658080
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "df63527c7dcda5bf90ae9aadff51f75e1b8655c3ed40f3081dbbf3e5a929230a",
+      "gsq-caveling-step100_sha256": "df63527c7dcda5bf90ae9aadff51f75e1b8655c3ed40f3081dbbf3e5a929230a"
+    },
+    {
+      "tensor": "blk.16.attn_q.weight",
+      "source": "model.llm.layers.16.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "cc0440db23eb8197591531892f4cac9ee2b563c5a7b3722286b02bf3899f5182",
+      "source_data_offsets": [
+        1424939424,
+        1439095200
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "1c31079f826dea73629a092b78483602e5691e170310a331a925ef46fbbe9fec",
+      "gsq-caveling-step100_sha256": "9f4867f76527c3bcf55f1c7ed591be69281ba24fa2502d99ce474b6f5ca1c12f"
+    },
+    {
+      "tensor": "blk.16.attn_k.weight",
+      "source": "model.llm.layers.16.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "6e96547a3bbbff41952a74dbbbca551c4f6689ffc130902cfbfa9f915d32e51e",
+      "source_data_offsets": [
+        1406065056,
+        1410783648
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "dafb9f3de48953c00855b9fca44f4b09171dc36b26c7b62cfc1b2909bdec3796",
+      "gsq-caveling-step100_sha256": "a53eb037c4ebdab7dd0ead55140e51eee55dc51b70ec96206c2ebb275d137b8d"
+    },
+    {
+      "tensor": "blk.16.attn_v.weight",
+      "source": "model.llm.layers.16.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "165336213733368df91e801d24076c52f25971d2a88a55a0c81eb68adb9fe5d9",
+      "source_data_offsets": [
+        1440864672,
+        1445583264
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "28d3a3dde07eb244cb83b01f6190cb2ebd0e65ec45682bbb497b7c6f54434a83",
+      "gsq-caveling-step100_sha256": "289917acefc5868f4521890bce42bc420cf434404761dc0d770aa9ceb0ad9a4d"
+    },
+    {
+      "tensor": "blk.16.attn_output.weight",
+      "source": "model.llm.layers.16.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "dd78c5182732befbd8556e9e72f1bda25a8a4a9762576de46e74d2bfdc3cc7df",
+      "source_data_offsets": [
+        1410783648,
+        1424939424
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "de445ad70ac9f1dd23677ea2980c2c54f5588ae7c3f35cc7d03e21f96a896581",
+      "gsq-caveling-step100_sha256": "4d56a41af53a9104bec4b6f65cbaf33bdc6d5633e6db52c8da9a84e1a9bbff9e"
+    },
+    {
+      "tensor": "blk.16.attn_gate.weight",
+      "source": "model.llm.layers.16.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "fd505b51379b7f64a4f88f88349206687af1a6156adf88768c812b12eceee1be",
+      "source_data_offsets": [
+        1391853216,
+        1406008992
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "e97384176476aa81ec465b9060ab59d0fb62b727ad892de2f5e6d6b21c816fd4",
+      "gsq-caveling-step100_sha256": "e97384176476aa81ec465b9060ab59d0fb62b727ad892de2f5e6d6b21c816fd4"
+    },
+    {
+      "tensor": "blk.16.attn_rel.weight",
+      "source": "model.llm.layers.16.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "c2f5287a556483dcccb7e63246582cb253d8a8ca72f337dc423249936e5d0deb",
+      "source_data_offsets": [
+        1439095200,
+        1440864672
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "655f39164bb188c81a3e0b9088bda5c49bb036be0e982ae4905b5c135554e07a",
+      "gsq-caveling-step100_sha256": "655f39164bb188c81a3e0b9088bda5c49bb036be0e982ae4905b5c135554e07a"
+    },
+    {
+      "tensor": "blk.16.attn_sink.weight",
+      "source": "model.llm.layers.16.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "82b929758d307a9358c397b9dddfd8259769dddb924eb50935a53bc81349074a",
+      "source_data_offsets": [
+        1391742624,
+        1391853216
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "3ff35371d0b5ce0bec1f27c6b4b43d2626a71a560353445ac36ffab289e0298a",
+      "gsq-caveling-step100_sha256": "3ff35371d0b5ce0bec1f27c6b4b43d2626a71a560353445ac36ffab289e0298a"
+    },
+    {
+      "tensor": "blk.17.attn_q.weight",
+      "source": "model.llm.layers.17.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "af5a4800a2d74273a2cf467e38ca4e2096025916fbb7942eb8daf3e8417e8f39",
+      "source_data_offsets": [
+        1484429472,
+        1498585248
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "a795fb88ae42138301f991dffa7f69fcee4a739123a62ae62370e2018a5f43bb",
+      "gsq-caveling-step100_sha256": "f9bf5bbbd55a2f5ae5c486b0a601ea233af5c287fb663fac6118884d7f7b00cb"
+    },
+    {
+      "tensor": "blk.17.attn_k.weight",
+      "source": "model.llm.layers.17.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "bcfdff943aacfa49614cd7fb10f7aef127b8a1df99ebafd4d54cf2be955390d7",
+      "source_data_offsets": [
+        1465555104,
+        1470273696
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "b5b07118d26cdec1aaf832f002ab7643f8fd0512eba8561c7b66b01743f9ea01",
+      "gsq-caveling-step100_sha256": "48e3e935a44df23102f5e3f1e3c53c2c044056b83738c8eaa13b90bdb5384c08"
+    },
+    {
+      "tensor": "blk.17.attn_v.weight",
+      "source": "model.llm.layers.17.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "7f0cc8c74b445690fc8b61de60ce210332499b8640786918218ef305a09cf789",
+      "source_data_offsets": [
+        1500354720,
+        1505073312
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "f43b8646413f5a6a2a41a64f2b40eea68d65f0e21b2fb9c940d2258f78eb8f2b",
+      "gsq-caveling-step100_sha256": "d93d5316162915c9eb3672fbd9da323ce70cf3e87d55661b17de0c5c8f63e141"
+    },
+    {
+      "tensor": "blk.17.attn_output.weight",
+      "source": "model.llm.layers.17.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "c51059f289e212385ffafcd54e24f98f5427b65812b87056b3b8728505d5bf79",
+      "source_data_offsets": [
+        1470273696,
+        1484429472
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "a88b8cd46e22d1cc119aa4f65ebc2ad5a0f5146a99f3fa2d0663e00eb9847a85",
+      "gsq-caveling-step100_sha256": "3e20248aa542d1f50b99c28cf49842acc55b2c7113a3071e912df08136998d29"
+    },
+    {
+      "tensor": "blk.17.attn_gate.weight",
+      "source": "model.llm.layers.17.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "a095afda617e2d14d98bbe91873f49e1a49d6466fe62f883bd946eaf25fcef5f",
+      "source_data_offsets": [
+        1451048352,
+        1465204128
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "67350aabb2194ff56e159055f9d5bc8693d9a91a8603a03186a5a87c1009f7de",
+      "gsq-caveling-step100_sha256": "67350aabb2194ff56e159055f9d5bc8693d9a91a8603a03186a5a87c1009f7de"
+    },
+    {
+      "tensor": "blk.17.attn_rel.weight",
+      "source": "model.llm.layers.17.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "0c62772cffc5d7922f1c12c3c0650531b9edba5cfc5ae23816cde326ad3aa403",
+      "source_data_offsets": [
+        1498585248,
+        1500354720
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "20b32df1d656b81f6e7ec5cb905dde6d07f5ab92d5fb29eda701c49b7929a78c",
+      "gsq-caveling-step100_sha256": "20b32df1d656b81f6e7ec5cb905dde6d07f5ab92d5fb29eda701c49b7929a78c"
+    },
+    {
+      "tensor": "blk.17.attn_sink.weight",
+      "source": "model.llm.layers.17.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "91d448409f73c1179519d0edfde9d7732853662dd6919a1635a47aeb9b4a17e5",
+      "source_data_offsets": [
+        1450937760,
+        1451048352
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "5e16a38fe8801ed0a6dba6d7911bc98b3f2447373bd403e55c49da6776a7b481",
+      "gsq-caveling-step100_sha256": "5e16a38fe8801ed0a6dba6d7911bc98b3f2447373bd403e55c49da6776a7b481"
+    },
+    {
+      "tensor": "blk.18.attn_q.weight",
+      "source": "model.llm.layers.18.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "40e14eb1cdf61dea2e96684b8802bd73d13543778d96dc65d6922525c8b171cb",
+      "source_data_offsets": [
+        1543633824,
+        1557789600
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "21e54c1a0886d51e91e623d14944030a881cb472dce7898bda80c8b8a953c452",
+      "gsq-caveling-step100_sha256": "a1d0df8a9fbe3dbaec757479460d11b76a3a4dedade1b0ecef6e3a4b63876606"
+    },
+    {
+      "tensor": "blk.18.attn_k.weight",
+      "source": "model.llm.layers.18.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "84eae31b9f308f2c27396715570f60cdb6b34dc29c21e7e79ae85b4f089491ec",
+      "source_data_offsets": [
+        1524759456,
+        1529478048
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "197554b453d3c67368959ed4bd935b10612ce3e969d4debb4dd6904f279cc26e",
+      "gsq-caveling-step100_sha256": "09d36b5e223b91a0a8d38c37068efc1217ed78df870a43e870e7fc0ac153155c"
+    },
+    {
+      "tensor": "blk.18.attn_v.weight",
+      "source": "model.llm.layers.18.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "074fbd79340a0d30d6efc5afc02d2624922a25ab3d44ecc72e3a18d30bf7cd7f",
+      "source_data_offsets": [
+        1559559072,
+        1564277664
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "c8859e2693b3dade9138ea9a31a857376745a816b1c3acd0b39aabd784108db2",
+      "gsq-caveling-step100_sha256": "688baaad4800b16ece4513bac42c969eefc2445dad610ff5b96c8520e4b7db31"
+    },
+    {
+      "tensor": "blk.18.attn_output.weight",
+      "source": "model.llm.layers.18.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "2e46dfdd86c6745282a57d1361e238242bac0ac4594b7ea254c19778553b2df9",
+      "source_data_offsets": [
+        1529478048,
+        1543633824
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "5d9db9f5a144ea415d6e8f6f6eb29d3be5f73f311ebf98bc2ffcbb0d489161fd",
+      "gsq-caveling-step100_sha256": "02a467fadde09a854e10c485f76391d84d9f3441d151550c4c2f3f3c92cbd95c"
+    },
+    {
+      "tensor": "blk.18.attn_gate.weight",
+      "source": "model.llm.layers.18.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "8473f578622a1421d6276788127da83837bd9b195eefd4e24b99241d1bfbe670",
+      "source_data_offsets": [
+        1510547616,
+        1524703392
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "872b7f30418218d56d9526cad68a183613e69f0d3bb7e9703883d4b88247556b",
+      "gsq-caveling-step100_sha256": "872b7f30418218d56d9526cad68a183613e69f0d3bb7e9703883d4b88247556b"
+    },
+    {
+      "tensor": "blk.18.attn_rel.weight",
+      "source": "model.llm.layers.18.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "f9ed0ddcafe715b6cea23b82172839d9c78e580821ccfc7f7af8df2229994b9f",
+      "source_data_offsets": [
+        1557789600,
+        1559559072
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "9bc987f9032c93675fdae62907eb8a981094c4d42bf0ef37873d79c556836234",
+      "gsq-caveling-step100_sha256": "9bc987f9032c93675fdae62907eb8a981094c4d42bf0ef37873d79c556836234"
+    },
+    {
+      "tensor": "blk.18.attn_sink.weight",
+      "source": "model.llm.layers.18.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "f46c049b77ae04106a44797de99dc318443c9c7291ea71befa27f428da42577f",
+      "source_data_offsets": [
+        1510437024,
+        1510547616
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "c9d2d815bc228a609769b46994979a75e9544fec377336a121250ee40a9a704b",
+      "gsq-caveling-step100_sha256": "c9d2d815bc228a609769b46994979a75e9544fec377336a121250ee40a9a704b"
+    },
+    {
+      "tensor": "blk.19.attn_q.weight",
+      "source": "model.llm.layers.19.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "e5a13e29013f4174d9a7ea6f8698694e95732fa2d257b8a05158cc2e4619103b",
+      "source_data_offsets": [
+        1598110368,
+        1612266144
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "54fe51b1e2a11d125b88add5ae4ee85c654fb6e63d5364d9c45ef9136c205dc1",
+      "gsq-caveling-step100_sha256": "a8f65fd1143fe5ecceec4a69998c3cab121c837a55f4f48c296e0191e665e2c6"
+    },
+    {
+      "tensor": "blk.19.attn_k.weight",
+      "source": "model.llm.layers.19.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "18c29d6bd87b1e62496e4c473624affea1b29b5b73cc40bbcfc7ef029e5f602c",
+      "source_data_offsets": [
+        1579236000,
+        1583954592
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "55bf80750f7fcc4df8f12ff5adeadc9efcaee8af647f63dfbcf7249565906ab7",
+      "gsq-caveling-step100_sha256": "2b67f268b636a952e1a16a5efd52cf434a7adfd260fde2e5954b74e4d1c87083"
+    },
+    {
+      "tensor": "blk.19.attn_v.weight",
+      "source": "model.llm.layers.19.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "65eef6b12e7add001d73e254795cf304927f2ecd36cdf51ea99cfc582f1a67f7",
+      "source_data_offsets": [
+        1614035616,
+        1618754208
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "4b229ebf1f1146e231377993071ad61df08f375ae43a2f0750d0a76e718ed81c",
+      "gsq-caveling-step100_sha256": "d1b52c167568796e89b40eff0950f9e94df872b10ed5ecae6187e34e520e66b8"
+    },
+    {
+      "tensor": "blk.19.attn_output.weight",
+      "source": "model.llm.layers.19.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "f85f51adf233291e210c5a321ec338c4eef84c14feb7648702e46117fdc8519e",
+      "source_data_offsets": [
+        1583954592,
+        1598110368
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "0d405cd8dafae14249d562bdbb1155f4f0a72fdf07edf62f81c917d8d6fcfa64",
+      "gsq-caveling-step100_sha256": "6b49e1c7e3f18908ca136e2cb1e4aee240c0d0280970146112feac4b2b81e077"
+    },
+    {
+      "tensor": "blk.19.attn_gate.weight",
+      "source": "model.llm.layers.19.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "9d9e7f220d1aaa6f0475369a4234d8c9d716e355e72de0458cd925e19e86dffa",
+      "source_data_offsets": [
+        1565024160,
+        1579179936
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "46428eda0dc59254d15fa7fc84c5ba67f0fa00df3699c16198ce062a40d21b3d",
+      "gsq-caveling-step100_sha256": "46428eda0dc59254d15fa7fc84c5ba67f0fa00df3699c16198ce062a40d21b3d"
+    },
+    {
+      "tensor": "blk.19.attn_rel.weight",
+      "source": "model.llm.layers.19.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "d1d6dd8679ef5dae27b25d2e4cbf5b3927bfe15f65ab5dc0d623141eb3b56cc2",
+      "source_data_offsets": [
+        1612266144,
+        1614035616
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "280895635c75ee7f9e3140bd55baeeaa7067d0ada7b92f3be9861714963f7685",
+      "gsq-caveling-step100_sha256": "280895635c75ee7f9e3140bd55baeeaa7067d0ada7b92f3be9861714963f7685"
+    },
+    {
+      "tensor": "blk.19.attn_sink.weight",
+      "source": "model.llm.layers.19.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "bf1b0b57d4a3048fc5fdcf7962105fc05046f7c42c973313177a38ecd4146217",
+      "source_data_offsets": [
+        1564913568,
+        1565024160
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "ceaa97be0becab859146efe4b9f00b670f57371fbe87b034c7889358cdb7584d",
+      "gsq-caveling-step100_sha256": "ceaa97be0becab859146efe4b9f00b670f57371fbe87b034c7889358cdb7584d"
+    },
+    {
+      "tensor": "blk.20.attn_q.weight",
+      "source": "model.llm.layers.20.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "ccb12fcd8a077dad411e97d3bb9da449228867bf5c3ec98139116bc47f2657a6",
+      "source_data_offsets": [
+        1707063456,
+        1721219232
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "a115031b56aa8ec0dc850f719463b17b651dbceee13db9b63d0b2bf281efa003",
+      "gsq-caveling-step100_sha256": "e37ddaf3ea1d3594f26e6c8315dca57ffa4f348a22cb351c99189a49c03f6241"
+    },
+    {
+      "tensor": "blk.20.attn_k.weight",
+      "source": "model.llm.layers.20.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "8e05146d9d4fe13dc21ac60b9e233c71a8ee38bf98c926c6b84b3bb47a20da5a",
+      "source_data_offsets": [
+        1688189088,
+        1692907680
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "76979d5272969fcbe16e269c47589d63d6475d5e954d386f60de610dbb673414",
+      "gsq-caveling-step100_sha256": "593ff02f579d0c1baf5431026bafff7804800a20b66304722da71fd8ade0e8a6"
+    },
+    {
+      "tensor": "blk.20.attn_v.weight",
+      "source": "model.llm.layers.20.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "0db426a6e464eb8bd06321c186ddff8bdd6e8653e7e7943add7d94e3d7d7f2c8",
+      "source_data_offsets": [
+        1722988704,
+        1727707296
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "794b726a86fe614bed6fea1eb3ad72ffb96909fa37b7f05fc77e4f8428642286",
+      "gsq-caveling-step100_sha256": "cae1f03b23873008203331ee47dbbde7fd1d4f1f544cdf70bd6d4d732e79d2f9"
+    },
+    {
+      "tensor": "blk.20.attn_output.weight",
+      "source": "model.llm.layers.20.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "2cc42bc8d03d8c796127f65dc6073c71718f25abf1527d0c0c6a47301e90d9b1",
+      "source_data_offsets": [
+        1692907680,
+        1707063456
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "cb214ebb35849dac86cd86dfbee56d9371e2ab3cdf90696d8594c14972d9d8ca",
+      "gsq-caveling-step100_sha256": "efbcca94d5c49233c19e8805dc3adcd35855d80870ac093c6ab1d4fdd757a981"
+    },
+    {
+      "tensor": "blk.20.attn_gate.weight",
+      "source": "model.llm.layers.20.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "1c478f90e23002db6d427bb37b52a03c5a316d68aa93876de91fcc086e3a67be",
+      "source_data_offsets": [
+        1673977248,
+        1688133024
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "c2dcec18a4a06cab5cdf44c984c617089ceec28569c491a3058504e2f6f56e6f",
+      "gsq-caveling-step100_sha256": "c2dcec18a4a06cab5cdf44c984c617089ceec28569c491a3058504e2f6f56e6f"
+    },
+    {
+      "tensor": "blk.20.attn_rel.weight",
+      "source": "model.llm.layers.20.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "e9ca2a5db168eeec9bc3785d500eb486341438191cd2cd24145f002fec72f980",
+      "source_data_offsets": [
+        1721219232,
+        1722988704
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "b492dc342e9e8ba0f428a4d6a1619e89f3c321bf1332c9542aa2d7ecb5a1376c",
+      "gsq-caveling-step100_sha256": "b492dc342e9e8ba0f428a4d6a1619e89f3c321bf1332c9542aa2d7ecb5a1376c"
+    },
+    {
+      "tensor": "blk.20.attn_sink.weight",
+      "source": "model.llm.layers.20.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "904c111bc493d287ee6d1273fb7f679527322f50423e6ec1795f4314aaa2ce3e",
+      "source_data_offsets": [
+        1673866656,
+        1673977248
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "358426a7a71de0e3c06149b0e4714c7a6a8d5cb6b33a3028cafcab272673d1df",
+      "gsq-caveling-step100_sha256": "358426a7a71de0e3c06149b0e4714c7a6a8d5cb6b33a3028cafcab272673d1df"
+    },
+    {
+      "tensor": "blk.21.attn_q.weight",
+      "source": "model.llm.layers.21.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "a794936d7c279faf526db2029808c661573fef4fa132f1409dff91c00e0ae809",
+      "source_data_offsets": [
+        1761540000,
+        1775695776
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "3ad9ad0c4a057298d8224403be904c992fba1eff87be05ccee81b426ba2460d0",
+      "gsq-caveling-step100_sha256": "3024c66b110cdf08b9206132a7286fc3767f9debbb2f9b7e7a233be506f74a01"
+    },
+    {
+      "tensor": "blk.21.attn_k.weight",
+      "source": "model.llm.layers.21.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "3ccd19a0e6c7537cbce3f9fd6dfcf6e765f37ee3e1280df79569dc60b8d93df3",
+      "source_data_offsets": [
+        1742665632,
+        1747384224
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "73ed0c384033fdcaea14324a88c542d6d44dcb4f056ef9cedf4f853e57e1a48b",
+      "gsq-caveling-step100_sha256": "e3a4eb988d187ca954c9a576017ea1015e14cb705962ec1e6d7e8e2b9f4f9e25"
+    },
+    {
+      "tensor": "blk.21.attn_v.weight",
+      "source": "model.llm.layers.21.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "d83e8d239894b58f8913bc555356643e3bf56459740ee4b64c1edaa74c65c05a",
+      "source_data_offsets": [
+        1777465248,
+        1782183840
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "4638cd02c31371f0498a6936046361785e5ba6639f9d95adce3cdbf9cede1381",
+      "gsq-caveling-step100_sha256": "67fc4b334a70646e80c35c1858356432314afa5a6a39ebd822405b8a2dcfebd2"
+    },
+    {
+      "tensor": "blk.21.attn_output.weight",
+      "source": "model.llm.layers.21.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "d9ac198ec42dc5293c7429ec6fc76bb9653d501b058946e99462f71a03f7b289",
+      "source_data_offsets": [
+        1747384224,
+        1761540000
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "eb0d1f16ebbf4560eeb77f3a37a564906962ccad35fb1c5780a1523d2714781c",
+      "gsq-caveling-step100_sha256": "fc0b1282908a22bb8a3c9d2cc7e5634334ed6161d4118f6a0b3424ee226e1f1e"
+    },
+    {
+      "tensor": "blk.21.attn_gate.weight",
+      "source": "model.llm.layers.21.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "d6b698db9fc49203aa6bb9d953354d990ef56c216991f44f547460b10853ca01",
+      "source_data_offsets": [
+        1728453792,
+        1742609568
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "ba2fb4e2290cacd8a86a065aa684427f840c6f566478e9094ca8a30485ee04d7",
+      "gsq-caveling-step100_sha256": "ba2fb4e2290cacd8a86a065aa684427f840c6f566478e9094ca8a30485ee04d7"
+    },
+    {
+      "tensor": "blk.21.attn_rel.weight",
+      "source": "model.llm.layers.21.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "3d7f186bf3f48ca42f4b114ac99fd89ef8f227a6fd451ee197bfaf80569bcd26",
+      "source_data_offsets": [
+        1775695776,
+        1777465248
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "ef723cfcf04d40719e252651b64c1af825334242c3f5832bb2ea27ea8b955fb8",
+      "gsq-caveling-step100_sha256": "ef723cfcf04d40719e252651b64c1af825334242c3f5832bb2ea27ea8b955fb8"
+    },
+    {
+      "tensor": "blk.21.attn_sink.weight",
+      "source": "model.llm.layers.21.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "28d0ca91b3a1df14fa94fba2ca9c356a1ea4287b07c941b9ad0ed683d20d73dd",
+      "source_data_offsets": [
+        1728343200,
+        1728453792
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "98a9c8336993049e5cea0fd4072cb630162c69ca7a7e1b2b8658307ab2cc7834",
+      "gsq-caveling-step100_sha256": "98a9c8336993049e5cea0fd4072cb630162c69ca7a7e1b2b8658307ab2cc7834"
+    },
+    {
+      "tensor": "blk.22.attn_q.weight",
+      "source": "model.llm.layers.22.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "ea7ab61e50a227535205891ab838127579122531d28c27af7b3d3670c6425ee0",
+      "source_data_offsets": [
+        1816016544,
+        1830172320
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "acc13eeb63ee5d1f37741d6f6d03aa5b171a7ea2ef75a37b8374e9e79da70e35",
+      "gsq-caveling-step100_sha256": "a6b9578f618808298af0985bc11e976b1916b0e4eca673ed9bed6a8ec99a2477"
+    },
+    {
+      "tensor": "blk.22.attn_k.weight",
+      "source": "model.llm.layers.22.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "10bb13993a086aa8d0abe394b53ffd3bb47cd7c7cbb4c3ad634d5272db22b396",
+      "source_data_offsets": [
+        1797142176,
+        1801860768
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "32281e6a2a8cb45425a674b260790c5eec33294f0ad819026cb8c7bdf5f3cea5",
+      "gsq-caveling-step100_sha256": "31635b9bcb1685c9e498aadbaa64e2635616d301ddf508f9546b60caebae0ef5"
+    },
+    {
+      "tensor": "blk.22.attn_v.weight",
+      "source": "model.llm.layers.22.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "09b7f61b8daa64f1ff32a4ee390b8cb06c005bb8101fd03dd0cbd8a7b07a39a7",
+      "source_data_offsets": [
+        1831941792,
+        1836660384
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "358061b912837065db856d601bc974d1ed3201ced307b8258ebc2e7ce14522cd",
+      "gsq-caveling-step100_sha256": "9c5c82f27dac076f9e80e5bc0bd01789889efe44132f3ac3a6aba925eb28cd66"
+    },
+    {
+      "tensor": "blk.22.attn_output.weight",
+      "source": "model.llm.layers.22.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "f7c387ca8c53d1c3125f3c02d3479088974e37ed9da1da7dd5c798c9c7360983",
+      "source_data_offsets": [
+        1801860768,
+        1816016544
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "a8bf95ff50a3efbba0ed2ad4097604172fa77374ee136253cfc41d8f4f548b9d",
+      "gsq-caveling-step100_sha256": "a066e7cc88b1eda62d7e783916487c9f79a2b1d098ff28971258760c73a0fdec"
+    },
+    {
+      "tensor": "blk.22.attn_gate.weight",
+      "source": "model.llm.layers.22.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "c0386d90cb52907624c0eb4e373405453cfc42e70a36a94e603e0f32046284df",
+      "source_data_offsets": [
+        1782930336,
+        1797086112
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "6bc7db92b4eb0af6f93023765d548872f3e1cd426ca9fd8882cf5d0454ad2263",
+      "gsq-caveling-step100_sha256": "6bc7db92b4eb0af6f93023765d548872f3e1cd426ca9fd8882cf5d0454ad2263"
+    },
+    {
+      "tensor": "blk.22.attn_rel.weight",
+      "source": "model.llm.layers.22.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "d39e9506aaf4456a163834191df8b4983de61b81d4fd11642af51f32743e72b9",
+      "source_data_offsets": [
+        1830172320,
+        1831941792
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "1929e339831eb7e9ae00175f07e9c197f2f639a0c4ca373b2f73db5006d9e178",
+      "gsq-caveling-step100_sha256": "1929e339831eb7e9ae00175f07e9c197f2f639a0c4ca373b2f73db5006d9e178"
+    },
+    {
+      "tensor": "blk.22.attn_sink.weight",
+      "source": "model.llm.layers.22.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "ed4c2d3f12b54c5a6897ebacbb70355cb9e9fa751eb54a738f36f704325c50c9",
+      "source_data_offsets": [
+        1782819744,
+        1782930336
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "286014308f3e769d3ef105769909d83d41e63b929df828ef07734a3372b71ccd",
+      "gsq-caveling-step100_sha256": "286014308f3e769d3ef105769909d83d41e63b929df828ef07734a3372b71ccd"
+    },
+    {
+      "tensor": "blk.23.attn_q.weight",
+      "source": "model.llm.layers.23.attn.wq_du.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "10415ecefd0153d510da54e8ff7099bd9d4b14d7295e1aa8f0710e3ee68fad04",
+      "source_data_offsets": [
+        1870788000,
+        1884943776
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "e6d3fd504a78e7be3ee33979fc5023526605d07034c28bbd31007c6f43d38966",
+      "gsq-caveling-step100_sha256": "e3a9f3c167a544f2588b630392540c99fdc5d979e14d2b453cbfa0dea43b606e"
+    },
+    {
+      "tensor": "blk.23.attn_k.weight",
+      "source": "model.llm.layers.23.attn.wk_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "2467a3383cf1c65f08a30df0a33514b213a499523d5ad501c929f39841d1fa46",
+      "source_data_offsets": [
+        1851913632,
+        1856632224
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "5b4c4c4ba083a3882af06a9b323d3aee293bcf029cab5bbc7aa53aaf8b41bc9c",
+      "gsq-caveling-step100_sha256": "e415148bc15bb166b25ef82300125522284c5fe99d851c01e7e2a85d8b9ee4a2"
+    },
+    {
+      "tensor": "blk.23.attn_v.weight",
+      "source": "model.llm.layers.23.attn.wv_dv.weight",
+      "source_shape": [
+        1024,
+        2304
+      ],
+      "source_bf16_sha256": "cadc73a196d439dccea78a6d93f7154dfecdd10d7ac26105ba4336832710aa68",
+      "source_data_offsets": [
+        1886713248,
+        1891431840
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "7ddf210b7df10d3ba90aec6a1d0c3b1c4603df964585bad29ad76cdc35bc8abf",
+      "gsq-caveling-step100_sha256": "a293973ef0cc7e65bdb735342ab0b3b524f37d9a1b3b993d3d2e92611f760b58"
+    },
+    {
+      "tensor": "blk.23.attn_output.weight",
+      "source": "model.llm.layers.23.attn.wo_ud.weight",
+      "source_shape": [
+        2304,
+        3072
+      ],
+      "source_bf16_sha256": "8f1aa43248ee1ce0d47d3a12500055de5536376c351086fc168f02fd78c1bf1b",
+      "source_data_offsets": [
+        1856632224,
+        1870788000
+      ],
+      "overlap": true,
+      "gsq-caveling_sha256": "81ced394414b24559d5fa7256aa4df6251c6bcf82d0d6eba1b862fc745bd92bb",
+      "gsq-caveling-step100_sha256": "bf89ec53c119b9632e02aad949da7338f5ba36cde5df0b6f1bffbd1e0083cb02"
+    },
+    {
+      "tensor": "blk.23.attn_gate.weight",
+      "source": "model.llm.layers.23.attn.gate_attn.weight",
+      "source_shape": [
+        3072,
+        2304
+      ],
+      "source_bf16_sha256": "6eaa568aafce1a07b5d99e2117ad67fd23d6dd945419d0cbfa9e65ab348f4b5c",
+      "source_data_offsets": [
+        1837406880,
+        1851562656
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "edb3d5df2ba83fae586baf89068d6dd2d900231baa154124ad5edaed13ddba87",
+      "gsq-caveling-step100_sha256": "edb3d5df2ba83fae586baf89068d6dd2d900231baa154124ad5edaed13ddba87"
+    },
+    {
+      "tensor": "blk.23.attn_rel.weight",
+      "source": "model.llm.layers.23.attn.wr_du.weight",
+      "source_shape": [
+        384,
+        2304
+      ],
+      "source_bf16_sha256": "f193df1892101389cd3985a6778a3c32e26d2f6868bc6c4e49fb54c30ed22414",
+      "source_data_offsets": [
+        1884943776,
+        1886713248
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "79983c6448226f039852cf68c9a97e2a1db2fb3971dfc26124e8e70343dfe07e",
+      "gsq-caveling-step100_sha256": "79983c6448226f039852cf68c9a97e2a1db2fb3971dfc26124e8e70343dfe07e"
+    },
+    {
+      "tensor": "blk.23.attn_sink.weight",
+      "source": "model.llm.layers.23.attn.attn_sink_proj.weight",
+      "source_shape": [
+        24,
+        2304
+      ],
+      "source_bf16_sha256": "8c17c3b5eff58b14ab7b920ced3f40b91a71bd92ebc9007a8c63ca2fad8f48b7",
+      "source_data_offsets": [
+        1837296288,
+        1837406880
+      ],
+      "overlap": false,
+      "gsq-caveling_sha256": "0b2332268be9f9bb4432c7d3a551d0fed105f21c3e4e0a05b43e01e5826b604f",
+      "gsq-caveling-step100_sha256": "0b2332268be9f9bb4432c7d3a551d0fed105f21c3e4e0a05b43e01e5826b604f"
+    }
+  ],
+  "source_file": "model-00001-of-00001.safetensors",
+  "source_file_sha256": "f4514b9cf240035db5039b8874090fa893fa399df7598e980998ea2ce3a32d07",
+  "source_file_bytes": 19526019168,
+  "data_offset": 148416,
+  "header_sha256": "4b1fa8297cb1a0f6484c707bef69e7f0f81d08325ccf2c5b25b86d528f64acf2",
+  "adapter_sha256": "fbe6a110c14435d6ccaede0f9d3e0ecb8040f5c16029a6d5e38bbd77858b0b12",
+  "reference_sha256": "94dbd98f61996c832de17f8d72d31475af63dede805d5f1e9adf181d84f7783e"
+}
