@@ -34,6 +34,7 @@ def main():
     ap.add_argument('--json', action='store_true', help='One-shot native JSONL events on stdout')
     ap.add_argument('--prompt', help='Optional initial prompt; required for one-shot modes')
     ap.add_argument('--continue', action='store_true', dest='continue_session')
+    ap.add_argument('--no-compaction', action='store_true', help='Disable automatic compaction for this diagnostic/resume launch only')
     ap.add_argument('--max-output-tokens', type=int, default=32768)
     ap.add_argument('--check', action='store_true', help='CPU-only isolation and Pi extension load check; no inference or search')
     a = ap.parse_args()
@@ -121,8 +122,10 @@ def main():
         with os.fdopen(fd, 'w', encoding='utf8') as output:
             json.dump(value, output, indent=2)
         os.replace(temporary, path)
-    save(state / 'pi/models.json', {'providers': {'inkling': {'baseUrl':'http://127.0.0.1:8190/v1','api':'openai-completions','apiKey':'local','models':[{'id':a.model,'name':a.model,'reasoning':False,'input':['text'],'contextWindow':context,'maxTokens':a.max_output_tokens,'cost':{'input':0,'output':0,'cacheRead':0,'cacheWrite':0},'compat':{'supportsDeveloperRole':False,'supportsStore':False,'maxTokensField':'max_tokens'}}]}}})
-    save(state / 'pi/settings.json', {'defaultProvider':'inkling','defaultModel':a.model,'defaultThinkingLevel':'off','enabledModels':['inkling/'+a.model],'defaultTools':tools,'codemode':{'mode':'on'},'compaction':{'enabled':False},'retry':{'enabled':False},'cacheWarming':'off','packages':[]})
+    # Pi 1.8 summaries bypass provider hooks and use this model ceiling.
+    # Normal turns retain the CLI output budget via pi-scope.ts.
+    save(state / 'pi/models.json', {'providers': {'inkling': {'baseUrl':'http://127.0.0.1:8190/v1','api':'openai-completions','apiKey':'local','models':[{'id':a.model,'name':a.model,'reasoning':False,'input':['text'],'contextWindow':context,'maxTokens':min(a.max_output_tokens,4096),'cost':{'input':0,'output':0,'cacheRead':0,'cacheWrite':0},'compat':{'supportsDeveloperRole':False,'supportsStore':False,'maxTokensField':'max_tokens'}}]}}})
+    save(state / 'pi/settings.json', {'defaultProvider':'inkling','defaultModel':a.model,'defaultThinkingLevel':'off','enabledModels':['inkling/'+a.model],'defaultTools':tools,'codemode':{'mode':'on'},'compaction':{'enabled':not a.no_compaction,'reserveTokens':min(8192,context//4),'keepRecentTokens':min(20000,context//4)},'retry':{'enabled':False},'cacheWarming':'off','packages':[]})
     with tempfile.TemporaryDirectory(prefix='pi-', dir=runs) as temporary:
         run = Path(temporary)
         config = run / 'config'

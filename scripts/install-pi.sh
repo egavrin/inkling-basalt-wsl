@@ -8,4 +8,4 @@ mkdir -p "$STATE/pi-runtime/runtime"
 cp -L "$(command -v node)" "$STATE/pi-runtime/runtime/node"
 cp -L "$(command -v rg)" "$STATE/pi-runtime/runtime/rg"
 cp -L "$FD" "$STATE/pi-runtime/runtime/fd"
-npm install --prefix "$STATE/pi-runtime/pi" --save-exact @earendil-works/pi-coding-agent@1.6.0 @aliou/pi-guardrails@0.24.0 pi-token-stats@0.1.1
+npm install --prefix "$STATE/pi-runtime/pi" --save-exact @earendil-works/pi-coding-agent@1.8.0 @aliou/pi-guardrails@0.24.0 pi-token-stats@0.1.1
