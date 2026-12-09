@@ -1,0 +1,60 @@
+{
+  "profile": "qwen4-gsq-rco-128k-3slot-nvfp4-dflash2-072",
+  "model": "qwen4-35b-a3b",
+  "weights": {
+    "repository": "DjsantiX/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-Basalt",
+    "revision": "e7ca237bedd03dad46538889552f307d77f092de",
+    "sha256": "c953e348d5e06fa9c9f20b3a827a057bc32d3083eefcdbd63c19b7dc3ca6c32f",
+    "path": "/mnt/wsl/basalt-qwen-models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-MTP-DFlash2.basalt",
+    "size_bytes": 30553217553,
+    "dflash2": {
+      "repository": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8"
+    }
+  },
+  "runtime": {
+    "version": "v0.7.2",
+    "commit": "8487f553530ff20b56e8e391a783a671dc7e405c",
+    "sha256": "1b78dfa34441beed1ba75709a6aa2f2f6168d01c171ad456fac59e241d4ba180",
+    "binary": "~/.local/share/inkling-wsl/qwen4-ab-20261208/candidate-8487f553530ff20b56e8e391a783a671dc7e405c/package/bin/basalt"
+  },
+  "serve": {
+    "max_context": 147456,
+    "max_running": 3,
+    "kv": "nvfp4",
+    "drafter": "dflash2",
+    "spec": 8,
+    "expert_cache": "auto",
+    "resident_budget_gib": 6,
+    "vram_reserve_mib": 768,
+    "checkpoint_pool_mib": 256,
+    "conversation_cache_disk_mib": 8192,
+    "conversation_cache_disk_queue_mib": 4096,
+    "conversation_cache_dir": "/conversation-cache",
+    "prefill": "auto",
+    "ple_io": "direct",
+    "fit_max_tokens": true,
+    "reasoning_effort": "high",
+    "stall_seconds": 180
+  },
+  "memory": {
+    "cold_high": "12G",
+    "cold_eviction": "always",
+    "warm_high": "12G",
+    "warm_eviction": "always",
+    "max": "14G",
+    "swap_max": 0,
+    "abort_below_mib": 3072,
+    "adaptive_below_mib": 6500
+  },
+  "qualification": {
+    "evidence": "benchmarks/qwen4-3x128k-nvfp4.md",
+    "arm": "3-nvfp4",
+    "pi_tasks_passed": 3,
+    "pi_tasks_total": 3,
+    "minimum_windows_available_mib": 5025,
+    "lora": null,
+    "pack_verification": "manifests/qwen4-dflash2-pack-verification.json"
+  },
+  "schema": 1
+}
