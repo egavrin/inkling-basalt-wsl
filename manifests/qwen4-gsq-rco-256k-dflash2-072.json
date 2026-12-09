@@ -1,0 +1,63 @@
+{
+  "profile": "qwen4-gsq-rco-256k-dflash2-072",
+  "model": "qwen4-35b-a3b",
+  "weights": {
+    "repository": "DjsantiX/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-Basalt",
+    "revision": "e7ca237bedd03dad46538889552f307d77f092de",
+    "sha256": "c953e348d5e06fa9c9f20b3a827a057bc32d3083eefcdbd63c19b7dc3ca6c32f",
+    "path": "/mnt/wsl/basalt-qwen-models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-MTP-DFlash2.basalt",
+    "size_bytes": 30553217553,
+    "dflash2": {
+      "repository": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8"
+    }
+  },
+  "runtime": {
+    "version": "v0.7.2",
+    "commit": "c696074aa19b348df8efcdf2ce5da31f3a61293e",
+    "sha256": "d3858c84155ff59c1127ed6d6ce5a848e2f14c2af0789fba3a2a592d147aee49",
+    "binary": "~/.local/share/inkling-wsl/qwen4-ab-20261208/release/basalt-v0.7.2-linux-x64/bin/basalt"
+  },
+  "serve": {
+    "max_context": 270336,
+    "max_running": 1,
+    "kv": "int8",
+    "drafter": "dflash2",
+    "spec": 8,
+    "expert_cache": "auto",
+    "resident_budget_gib": 6,
+    "vram_reserve_mib": 768,
+    "checkpoint_pool_mib": 256,
+    "prefill": "auto",
+    "ple_io": "direct",
+    "fit_max_tokens": true,
+    "reasoning_effort": "high",
+    "stall_seconds": 180
+  },
+  "memory": {
+    "cold_high": "12G",
+    "cold_eviction": "always",
+    "warm_high": "infinity",
+    "warm_eviction": "adaptive",
+    "max": "14G",
+    "swap_max": 0,
+    "abort_below_mib": 3072,
+    "adaptive_below_mib": 6500
+  },
+  "qualification": {
+    "evidence": "benchmarks/qwen4-basalt-072.md",
+    "pack_verification": "manifests/qwen4-dflash2-pack-verification.json",
+    "cold_input_tokens": 262473,
+    "warm_cached_tokens": 262468,
+    "warm_samples": 12,
+    "warm_output_tokens_per_request": 768,
+    "warm_engine_median_tokens_per_second": 382.75,
+    "cold_first_token_seconds": 28.86,
+    "pi_with_exa_trials": 4,
+    "pi_with_exa_completed_and_passed": 3,
+    "minimum_windows_available_mib": 7633,
+    "peak_gpu_device_used_mib": 15126,
+    "lora": null
+  },
+  "schema": 1
+}
